@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DACH Best Practices Sharing 2026 | Cloudflare</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cf-orange: #F38120;
+            --cf-orange-light: #FF9F43;
+            --cf-orange-dark: #D96D10;
+            --cf-dark: #1D1D1D;
+            --cf-dark-lighter: #2D2D2D;
+            --cf-gray: #F5F5F5;
+            --cf-white: #FFFFFF;
+            --cf-text: #333333;
+            --cf-text-light: #666666;
+            --cf-accent: #FFF5EB;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: var(--cf-text);
+            background: var(--cf-white);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--cf-dark);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid var(--cf-orange);
+        }
+
+        .nav-logo {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--cf-white);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-logo::before {
+            content: '';
+            width: 24px;
+            height: 24px;
+            background: var(--cf-orange);
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--cf-white);
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--cf-orange);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--cf-dark) 0%, #2a2a2a 100%);
+            color: var(--cf-white);
+            padding: 10rem 2rem 6rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23F38120' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--cf-orange);
+            color: var(--cf-white);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            letter-spacing: -2px;
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            font-weight: 300;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+            color: var(--cf-orange-light);
+        }
+
+        .hero-meta {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 3rem;
+            font-size: 0.95rem;
+        }
+
+        .hero-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .hero-meta-icon {
+            width: 45px;
+            height: 45px;
+            background: rgba(243, 129, 32, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+        }
+
+        /* Section Styling */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--cf-dark);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            color: var(--cf-text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .section-badge {
+            display: inline-block;
+            background: var(--cf-orange);
+            color: var(--cf-white);
+            padding: 0.4rem 1rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+
+        /* Team Cards */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+
+        .team-card {
+            background: var(--cf-white);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(243, 129, 32, 0.1);
+            border-left: 4px solid var(--cf-orange);
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(243, 129, 32, 0.15);
+        }
+
+        .team-card h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--cf-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .team-card .role {
+            color: var(--cf-orange);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .team-card .focus {
+            color: var(--cf-text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Content Section */
+        .content-section {
+            background: var(--cf-white);
+            border-radius: 16px;
+            padding: 3rem;
+            margin: 2rem 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .content-section h3 {
+            font-size: 1.8rem;
+            color: var(--cf-dark);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .content-number {
+            width: 45px;
+            height: 45px;
+            background: var(--cf-orange);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        /* High-Margin Code Section */
+        .margin-concept {
+            background: linear-gradient(135deg, var(--cf-accent) 0%, var(--cf-white) 100%);
+            border-radius: 16px;
+            padding: 3rem;
+            margin: 2rem 0;
+        }
+
+        .margin-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .margin-box {
+            background: var(--cf-white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .margin-box.high {
+            border-top: 4px solid #28a745;
+        }
+
+        .margin-box.low {
+            border-top: 4px solid var(--cf-orange);
+        }
+
+        .margin-box h4 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .margin-box.high h4 {
+            color: #28a745;
+        }
+
+        .margin-box.low h4 {
+            color: var(--cf-orange);
+        }
+
+        /* GIF Container */
+        .gif-container {
+            display: flex;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+
+        .gif-container img {
+            max-width: 100%;
+            max-height: 300px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Rule of 40 Box */
+        .rule-box {
+            background: var(--cf-dark);
+            color: var(--cf-white);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .rule-box h4 {
+            color: var(--cf-orange);
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .rule-formula {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--cf-orange-light);
+            margin: 1rem 0;
+        }
+
+        /* Goal Section */
+        .goal-section {
+            background: linear-gradient(135deg, var(--cf-orange) 0%, var(--cf-orange-dark) 100%);
+            color: white;
+            padding: 4rem 2rem;
+            border-radius: 16px;
+            text-align: center;
+            margin: 3rem 0;
+        }
+
+        .goal-section h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .goal-section p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* PIO vs CIO Section */
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .comparison-box {
+            background: var(--cf-white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+
+        .comparison-box.pio {
+            border-top: 4px solid var(--cf-orange);
+        }
+
+        .comparison-box.cio {
+            border-top: 4px solid var(--cf-dark);
+        }
+
+        .comparison-box h4 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .comparison-box.pio h4 {
+            color: var(--cf-orange);
+        }
+
+        .comparison-box.cio h4 {
+            color: var(--cf-dark);
+        }
+
+        /* Rules Section */
+        .rules-list {
+            list-style: none;
+            margin-top: 1.5rem;
+        }
+
+        .rules-list li {
+            padding: 1rem 0;
+            padding-left: 2rem;
+            position: relative;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .rules-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--cf-orange);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .rules-list li strong {
+            color: var(--cf-orange);
+        }
+
+        /* Crossbeam Section */
+        .crossbeam-section {
+            background: var(--cf-dark);
+            color: white;
+            padding: 4rem 2rem;
+            border-radius: 16px;
+            text-align: center;
+            margin: 3rem 0;
+        }
+
+        .crossbeam-section h2 {
+            color: var(--cf-orange);
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: var(--cf-gray);
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .contact-card {
+            background: var(--cf-white);
+            padding: 3rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            margin: 2rem auto;
+            border-top: 4px solid var(--cf-orange);
+        }
+
+        .contact-avatar {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--cf-orange) 0%, var(--cf-orange-dark) 100%);
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .contact-card h3 {
+            font-size: 1.8rem;
+            color: var(--cf-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-card .role {
+            color: var(--cf-orange);
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--cf-dark);
+            color: var(--cf-white);
+            text-align: center;
+            padding: 2rem;
+        }
+
+        footer p {
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        .internal-badge {
+            display: inline-block;
+            background: #dc3545;
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.2rem;
+            }
+
+            .hero-meta {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .margin-grid,
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 3rem 1rem;
+            }
+
+            .content-section {
+                padding: 2rem 1.5rem;
+            }
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-logo">DACH Best Practices 2026</div>
+        <ul class="nav-links">
+            <li><a href="#team">Team</a></li>
+            <li><a href="#strategy">Strategy</a></li>
+            <li><a href="#goal">Goal</a></li>
+            <li><a href="#pio">PIO/CIO</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="overview">
+        <div class="hero-content">
+            <div class="internal-badge">Internal Use ONLY</div>
+            <h1>DACH Best Practices Sharing</h1>
+            <p class="subtitle">It's a TEAM effort</p>
+            <p style="font-size: 1.1rem; max-width: 600px; margin: 0 auto; opacity: 0.9;">
+                Working with EMEA Partner Team to build a world-class partner ecosystem
+            </p>
+            <div class="hero-meta">
+                <div class="hero-meta-item">
+                    <div class="hero-meta-icon">👤</div>
+                    <div>
+                        <strong>Isabella Huber</strong><br>
+                        <span style="opacity: 0.8;">DAM DACH</span>
+                    </div>
+                </div>
+                <div class="hero-meta-item">
+                    <div class="hero-meta-icon">📅</div>
+                    <div>
+                        <strong>2026</strong><br>
+                        <span style="opacity: 0.8;">Annual Sharing</span>
+                    </div>
+                </div>
+                <div class="hero-meta-item">
+                    <div class="hero-meta-icon">🌍</div>
+                    <div>
+                        <strong>DACH Region</strong><br>
+                        <span style="opacity: 0.8;">Germany · Austria · Switzerland</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Meet the Team Section -->
+    <section id="team">
+        <div class="section-header">
+            <div class="section-badge">Meet the Team</div>
+            <h2>Meet the DACH Partner Team</h2>
+            <p>Our dedicated team supporting partners across the DACH region</p>
+        </div>
+
+        <div class="team-grid">
+            <div class="team-card">
+                <h3>Marc Haemmig</h3>
+                <div class="role">PAM Switzerland</div>
+                <div class="focus">Focus Partner Switzerland</div>
+            </div>
+
+            <div class="team-card">
+                <h3>Cédric Pielsticker</h3>
+                <div class="role">PAM - Germany, Austria</div>
+                <div class="focus">Focus Partner Germany & Austria</div>
+            </div>
+
+            <div class="team-card">
+                <h3>Isabella Huber</h3>
+                <div class="role">DAM DACH</div>
+                <div class="focus">Distribution DACH (Infinigate)</div>
+            </div>
+
+            <div class="team-card">
+                <h3>Annel Quevedo</h3>
+                <div class="role">iPAM DACH</div>
+                <div class="focus">Non-Focus Partner</div>
+            </div>
+
+            <div class="team-card">
+                <h3>Rick Royston</h3>
+                <div class="role">GSI DACH</div>
+                <div class="focus">Global System Integrators</div>
+            </div>
+
+            <div class="team-card">
+                <h3>Tim Seiffert</h3>
+                <div class="role">PSE DACH</div>
+                <div class="focus">All partners + Distribution in DACH</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- High-Margin Code vs Low-Margin Labor -->
+    <section id="strategy" style="background: var(--cf-gray); margin: 0; max-width: none;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <div class="section-header">
+                <div class="section-badge">Strategy</div>
+                <h2>High-Margin Code vs. Low-Margin Labor</h2>
+                <p>Understanding Cloudflare's partner strategy</p>
+            </div>
+
+            <!-- GIF 1 -->
+            <div class="gif-container">
+                <img src="giphy (1).gif" alt="Teamwork GIF">
+            </div>
+
+            <div class="margin-concept">
+                <h3 style="text-align: center; color: var(--cf-dark); margin-bottom: 1rem;">The Economics of Partnership</h3>
+                
+                <div class="margin-grid">
+                    <div class="margin-box high">
+                        <h4>🚀 The Code (Our Side)</h4>
+                        <p style="color: var(--cf-text-light); margin-bottom: 1rem;"><strong>High Margin</strong></p>
+                        <p>Software is amazing because you build it once and sell it a million times. The cost to let one more customer use our firewall is almost zero.</p>
+                    </div>
+
+                    <div class="margin-box low">
+                        <h4>🔧 The Labor (The Partner's Side)</h4>
+                        <p style="color: var(--cf-text-light); margin-bottom: 1rem;"><strong>Low Margin</strong></p>
+                        <p>Setting up a network, configuring individual office routers, and answering basic support calls takes human hours. Every time you do it, it costs more money in salaries.</p>
+                    </div>
+                </div>
+
+                <!-- GIF 2 -->
+                <div class="gif-container">
+                    <img src="baby-cute.gif" alt="Baby cute GIF">
+                </div>
+
+                <div class="content-section" style="margin-top: 2rem;">
+                    <h3><span class="content-number">1</span> The Strategy</h3>
+                    <p style="font-size: 1.1rem; line-height: 1.8;">We let Partners do the <strong style="color: var(--cf-orange);">Low-Margin Labor</strong> while we focus on building amazing <strong style="color: #28a745;">High-Margin Code</strong>. This creates a win-win partnership where both parties excel at what they do best.</p>
+                </div>
+            </div>
+
+            <!-- Rule of 40 -->
+            <div class="content-section">
+                <h3><span class="content-number">2</span> Dominating the Rule of 40</h3>
+                <p style="margin-bottom: 1.5rem;">In the SaaS world, the <strong>Rule of 40</strong> is a health check used by investors. It says that your growth rate plus your profit margin should add up to 40% or higher.</p>
+                
+                <div class="rule-box">
+                    <h4>The Rule of 40 Formula</h4>
+                    <div class="rule-formula">Growth % + Profit Margin % ≥ 40%</div>
+                </div>
+
+                <p style="margin-top: 1.5rem;"><strong>How Partners help:</strong> If Cloudflare tried to do all the professional services (onboarding, cabling, custom setups), our <strong style="color: var(--cf-orange);">Profit Margin</strong> would drop because we'd have to hire thousands of people.</p>
+                
+                <p style="margin-top: 1rem;"><strong>The Result:</strong> By pushing those services to partners, our margins stay <strong style="color: #28a745;">high</strong> and we maintain the profile of a pure software company.</p>
+            </div>
+
+            <!-- GIF 3 -->
+            <div class="gif-container">
+                <img src="200w.gif" alt="200w GIF">
+            </div>
+
+            <!-- The Stickiness Factor -->
+            <div class="content-section">
+                <h3><span class="content-number">3</span> The "Stickiness" Factor</h3>
+                <p style="font-size: 1.1rem; line-height: 1.8;">When a partner spends 50 hours integrating Cloudflare into a customer's specific hardware, that customer is much less likely to leave. The partner does the hard work of <strong>making our product sticky</strong> within the customer's environment.</p>
+                
+                <!-- GIF 4 -->
+                <div class="gif-container" style="margin-top: 2rem;">
+                    <img src="giphy.gif" alt="Giphy GIF">
+                </div>
+
+                <div style="background: var(--cf-dark); color: white; padding: 1.5rem; border-radius: 8px; margin-top: 2rem;">
+                    <p style="margin: 0; font-style: italic;">"We are staying lean by letting partners handle the resource-heavy service work, allowing us to maintain the high-margin profile of a pure software company."</p>
+                    <p style="margin-top: 1rem; margin-bottom: 0; color: var(--cf-orange);">— Summary for your manager</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Goal Section -->
+    <section id="goal">
+        <div class="goal-section">
+            <h2>🎯 Our Goal</h2>
+            <p>Build a World-Class Partner Ecosystem to Drive Cloudflare to <strong>$5B</strong> with <strong>90%+ Partner Attach</strong> by 2028.</p>
+        </div>
+    </section>
+
+    <!-- PIO vs CIO Section -->
+    <section id="pio">
+        <div class="section-header">
+            <div class="section-badge">Deal Registration</div>
+            <h2>PIO vs. CIO</h2>
+            <p>Understanding Partner Initiated vs Cloudflare Initiated Opportunities</p>
+        </div>
+
+        <div class="comparison-grid">
+            <div class="comparison-box pio">
+                <h4>PIO</h4>
+                <p style="font-size: 1.1rem; color: var(--cf-text-light); margin-bottom: 1rem;">Partner Initiated Opp (through DR)</p>
+                <p>Partners identify and register opportunities through the Deal Registration process</p>
+            </div>
+
+            <div class="comparison-box cio">
+                <h4>CIO</h4>
+                <p style="font-size: 1.1rem; color: var(--cf-text-light); margin-bottom: 1rem;">Cloudflare Initiated Opp</p>
+                <p>Opportunities initiated by Cloudflare sales team and assigned to partners</p>
+            </div>
+        </div>
+
+        <div class="content-section" style="margin-top: 3rem;">
+            <h3>From DR to PIO</h3>
+            <p style="margin-bottom: 1.5rem;">Deal Registration is the pathway to Partner Initiated Opportunities. Understanding this flow is critical for partner success.</p>
+        </div>
+    </section>
+
+    <!-- Rules of Engagement -->
+    <section style="background: var(--cf-gray); margin: 0; max-width: none;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <div class="section-header">
+                <div class="section-badge">Approvals</div>
+                <h2>Rules-of-Engagement</h2>
+                <p>Key requirements for deal registration and partner engagement</p>
+            </div>
+
+            <div class="content-section">
+                <h3 style="margin-bottom: 1.5rem;">Deal Registration Requirements</h3>
+                <ul class="rules-list">
+                    <li>Partner <strong>must have</strong> signed agreement</li>
+                    <li>Partner & distributor must be in <strong>"good standing,"</strong> meaning PowerUP compliant with no RoE or Code of Conduct violations</li>
+                    <li><strong>No renewals</strong> - only land, expand or extend opps (Net New ACV)</li>
+                    <li>Exceptions = RFPs, Eval/NFR or Lab & Pro Services</li>
+                    <li>Must be <strong>new or incremental opp</strong>, meaning CF not aware or re-engagement</li>
+                    <li>Must include PowerUP partner capable of immediately scheduling meeting with <strong>customer decision maker</strong></li>
+                    <li>Must include customer with budget to purchase</li>
+                    <li><strong>Do not contact customer</strong> regarding deal w/out involving the partner</li>
+                    <li>All deal registrations must be submitted via the Partner Portal</li>
+                    <li>Deal regs are <strong>opp specific</strong> not account based</li>
+                    <li><strong>Only one</strong> deal reg per opp, all other non deal reg partners quote at list</li>
+                    <li>Good for <strong>90 days</strong>, can extend for 30 days with CF approval</li>
+                    <li>Once approved neither partner nor disti can be changed <strong>without approval</strong></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Crossbeam Section -->
+    <section>
+        <div class="crossbeam-section">
+            <h2>Crossbeam</h2>
+            <p style="font-size: 1.2rem; max-width: 600px; margin: 0 auto;">Partner ecosystem intelligence platform for account mapping and opportunity identification</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="section-header">
+            <div class="section-badge">Contact</div>
+            <h2>Any Questions?</h2>
+            <p>Reach out to the DACH Partner Team</p>
+        </div>
+
+        <div class="contact-card">
+            <div class="contact-avatar">👤</div>
+            <h3>Isabella Huber</h3>
+            <div class="role">Senior Distribution Account Manager</div>
+            <p style="color: var(--cf-text-light); margin-top: 1rem;">DACH Region</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="internal-badge">Internal Use ONLY</div>
+        <p>DACH Best Practices Sharing 2026</p>
+        <p style="margin-top: 0.5rem;">Cloudflare Partner Team</p>
+        <p style="margin-top: 1rem; font-size: 0.8rem;">© 2026 | For Internal Use Only</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,281 @@
+CLOUDFLARE WAF vs IMPERVA
+The Modern, Cloud-Native Security Platform
+
+Infinigate + Cloudflare Partnership
+For Infinigate Reseller Partners in DACH Region
+
+Contact: Jonas Wagner (PSE) | Isabella Huber (CAM)
+Territory: Germany, Switzerland, Austria, Denmark, Finland
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+WHY CUSTOMERS ARE MOVING AWAY FROM LEGACY WAFS
+
+Legacy WAF Challenges (Imperva):
+  • Complex on-premise management
+  • Slow rule propagation (10-15 minutes)
+  • Siloed security products
+  • Limited threat intelligence
+  • Network outages from misconfigurations
+
+Modern Requirements:
+  • Unified cloud-native platform
+  • Sub-15 second global deployment
+  • Integrated security & performance
+  • 20% of internet traffic visibility
+  • Resilient anycast architecture
+
+Infinigate Value Add: Local DACH expertise + Cloudflare's global network
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+GLOBAL INFRASTRUCTURE MATTERS
+
+Network Scale Comparison:
+
+┌──────────────────────────┬─────────────┬─────────┬────────────┐
+│ Metric                   │ Cloudflare  │ Imperva │ Advantage  │
+├──────────────────────────┼─────────────┼─────────┼────────────┤
+│ Network Capacity         │ 209 Tbps    │ 10 Tbps │ 21x larger │
+│ Cities/POPs              │ 300+        │ 50      │ 6x more    │
+│ Peering Relationships    │ 12,500+     │ 5,000+  │ 2.5x more  │
+│ Traffic Visibility       │ 20% internet│ 0.2%    │ 100x more  │
+│ Requests/Second (peak)   │ 70M         │ 25M     │ 2.8x more  │
+│ Threats Blocked/Day     │ 170B        │ ~200M   │ 850x more  │
+└──────────────────────────┴─────────────┴─────────┴────────────┘
+
+DACH Region Specific:
+  • 6 German cities: Frankfurt, Düsseldorf, Munich, Berlin, Hamburg, Stuttgart
+  • Direct Tier-1 transit across 5 cities
+  • Local language support through Infinigate
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+CONFIGURATION DEPLOYMENT SPEED & RELIABILITY
+
+Cloudflare:
+  ✅ < 15 seconds global propagation
+  ✅ Unified anycast architecture - all products in all locations
+  ✅ No network outages from customer WAF rules
+  ✅ Automatic failover and redundancy
+
+Imperva:
+  ❌ 10-15 minute propagation time
+  ❌ Separate on-premise and cloud deployments with unequal capabilities
+  ❌ History of full network outages from poorly written customer WAF rules
+  ❌ Manual failover required
+
+Key Differentiator: When you're under attack, every second matters.
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+TECHNICAL CAPABILITIES COMPARISON
+
+┌──────────────────────────┬──────────────────────────┬──────────────────────┐
+│ Capability               │ Cloudflare WAF         │ Imperva WAF          │
+├──────────────────────────┼──────────────────────────┼──────────────────────┤
+│ Request Body Inspection  │ 10 MB total; 128KB JSON│ Basic 'contains' only│
+│ Custom Rules             │ Visual builder +       │ Rule builder, limited│
+│                          │ Expression editor      │ operators            │
+│ Propagation Time (P99)   │ 5 seconds              │ 10-15 minutes        │
+│ SIEM Integration         │ Full API, GraphQL,     │ Splunk, ArcSight,    │
+│                          │ Logpush                │ CEF, JSON            │
+│ Expression Language      │ Wireshark-inspired,    │ Proprietary, limited │
+│                          │ powerful               │ chaining             │
+│ Managed Rulesets         │ OWASP CRS + Cloudflare │ Backdoor, RFI, SQLi, │
+│                          │ Specials               │ XSS categories       │
+└──────────────────────────┴──────────────────────────┴──────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+INTEGRATED PLATFORM vs SILOED PRODUCTS
+
+Cloudflare: One Platform, One Dashboard
+
+   WAF • Bot Management • API Shield • DDoS • CDN • Zero Trust • Workers
+   
+   → Unified Policies → Shared Threat Intel → Single Bill → One Support Channel
+
+Imperva: Multiple Products, Multiple Interfaces
+
+   WAF (Cloud)    DDoS (Cloud)    Bot (Shape)    API (SecureSphere)
+   
+   → Separate Interfaces → Limited Integration → Multiple Contracts
+
+Customer Impact: Cloudflare reduces tool sprawl and management overhead by 60%.
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+INFINIGATE PARTNER VALUE PROPOSITION
+
+┌─────────────────────┬─────────────────────────────────────────────────────┐
+│ Benefit             │ Description                                         │
+├─────────────────────┼─────────────────────────────────────────────────────┤
+│ Local Expertise     │ DACH-native team with German language support       │
+│ Pre-Sales Support   │ Jonas Wagner (PSE) - Zero Trust & App Security      │
+│                     │ accredited                                           │
+│ Fast Quotes         │ Infinigate Global Services (IGS) for rapid quote    │
+│                     │ turnaround                                          │
+│ Credit Protection   │ Infinigate handles credit/financing for end         │
+│                     │ customers                                           │
+│ Local Currency      │ EUR billing in DACH region                          │
+│ MSSP Capabilities   │ Full MSSP bundle support for managed services       │
+│ Coverage            │ Germany, Switzerland, Austria, Denmark, Finland     │
+└─────────────────────┴─────────────────────────────────────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+HOW TO POSITION AGAINST IMPERVA
+
+1. Architecture Advantage
+   "Cloudflare was built cloud-native from the start. Imperva acquired multiple
+   companies (Distil, Shape) and their products don't integrate seamlessly."
+
+2. Speed & Reliability
+   "Cloudflare deploys WAF rules globally in under 15 seconds. Imperva takes
+   10-15 minutes. When you're under attack, every second matters."
+
+3. Threat Intelligence Scale
+   "Cloudflare sees 100x more traffic than Imperva. Better detection, faster
+   response to new attack patterns."
+
+4. Simplified Management
+   "One dashboard for WAF, CDN, DDoS, Zero Trust, and API security.
+   No more switching between multiple tools."
+
+5. TCO Advantage
+   "Cloudflare often comes in at 40-60% lower total cost of ownership
+   compared to legacy WAF vendors."
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+IDEAL CUSTOMER PROFILES
+
+┌──────────────────────────┬─────────────────────────┬────────────────────────┐
+│ Profile                  │ Indicators              │ Conversation Starter   │
+├──────────────────────────┼─────────────────────────┼────────────────────────┤
+│ Imperva SecureSphere     │ On-premise WAF          │ "Are you planning your │
+│ users                    │ approaching EOL         │ cloud migration?"      │
+│ Multi-cloud              │ AWS + Azure + GCP       │ "How do you secure     │
+│ organizations            │ footprint               │ apps across clouds?"   │
+│ DevOps-heavy             │ CI/CD pipelines,        │ "How fast can you      │
+│ companies                │ Infrastructure as Code  │ deploy security        │
+│                          │                         │ changes?"              │
+│ Performance-sensitive    │ Global user base,       │ "What if security      │
+│                          │ latency concerns        │ improved performance?" │
+│ Zero Trust initiatives   │ VPN replacement         │ "Why stop at network   │
+│                          │ projects                │ access?"               │
+└──────────────────────────┴─────────────────────────┴────────────────────────┘
+
+Pain Points to Probe:
+  • WAF rule deployment delays
+  • False positive management overhead
+  • Lack of integrated DDoS protection
+  • Separate tools for bot management
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+COMMON OBJECTIONS & RESPONSES
+
+Objection: "Imperva has been around longer"
+Response: "True, but that means legacy architecture. Cloudflare was built 
+cloud-native from the start—no technical debt from on-premise appliances."
+
+Objection: "We're already invested in Imperva"
+Response: "We see this often. Many customers run a side-by-side PoC and find 
+Cloudflare blocks threats Imperva misses, with fewer false positives."
+
+Objection: "Our security team knows Imperva"
+Response: "Cloudflare's expression language is Wireshark-inspired. Most teams 
+are productive within days, not weeks."
+
+Objection: "Imperva has better compliance certifications"
+Response: "Cloudflare meets all major compliance requirements: SOC2, ISO 27001, 
+PCI DSS, GDPR. We can provide detailed compliance mapping."
+
+Objection: "We're using Imperva for API security too"
+Response: "Cloudflare API Shield includes discovery, schema validation, and 
+abuse detection—all integrated with our WAF at no extra cost."
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+NEXT STEPS FOR RESELLERS
+
+1. Get Enabled
+   • Complete Cloudflare Partner Accreditation
+   • Register for Infinigate TTT (Test-The-Test) sessions
+   • Access partner portal: partners.cloudflare.com
+
+2. Identify Opportunities
+   • Review your customer base for Imperva renewals
+   • Target multi-cloud and DevOps organizations
+   • Look for security tool consolidation projects
+
+3. Engage Infinigate
+   • Contact Isabella Huber for account planning
+   • Leverage Jonas Wagner for technical pre-sales
+   • Request custom pricing and bundles
+
+4. Register Deals
+   • Use 2-tier deal registration in Impartner
+   • Access MDF for marketing campaigns
+   • Get 25% commission uplift on Cloudflare One
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+CONTACT & RESOURCES
+
+Role:    CAM - Isabella Huber
+         Account planning, business development
+
+Role:    PSE - Jonas Wagner
+         Technical pre-sales, PoC support
+
+Territory: Germany, Switzerland, Austria, Denmark, Finland
+
+Resources:
+  • Partner Portal: partners.cloudflare.com
+  • MSSP Price List: Available via Infinigate Global Services (IGS)
+  • Migration Guide: Wiki - Imperva Migration Guide
+  • Support: IGS for quotes, Infinigate for technical support
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+QUICK REFERENCE METRICS
+
+Cloudflare WAF Key Stats:
+  • Rule propagation: < 15 seconds
+  • Network capacity: 209 Tbps
+  • Cities: 300+
+  • Threat intelligence: 170B threats/day
+  • Request processing: 70M requests/sec (peak)
+  • False positive rate: < 0.01%
+  • Uptime: 99.99%
+
+Imperva WAF Limitations:
+  • 10-15 minute rule propagation
+  • 10 Tbps network capacity
+  • History of network outages from customer rules
+  • Separate management for on-premise vs cloud
+  • Limited API security integration
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+Document Version: 1.0 | March 2026
+For Infinigate Authorized Partners Only
+
+Infinigate + Cloudflare
+Empowering Partners with Next-Generation Application Security

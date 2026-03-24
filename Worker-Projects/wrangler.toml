@@ -1,0 +1,11 @@
+name = "isabella-portal"
+main = "worker.js"
+compatibility_date = "2026-03-23"
+
+[assets]
+directory = "."
+binding = "ASSETS"
+
+[[routes]]
+pattern = "*.isabellateresahuber.de/*"
+zone_name = "isabellateresahuber.de"

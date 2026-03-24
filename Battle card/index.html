@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infinigate + Cloudflare | WAF Battle Card</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cf-orange: #F38120;
+            --cf-dark: #1D1D1D;
+            --cf-gray: #F5F5F5;
+            --cf-white: #FFFFFF;
+            --cf-text: #333333;
+            --cf-light-orange: #FFF5EB;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+            color: var(--cf-text);
+            background: var(--cf-white);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--cf-white);
+            border-bottom: 3px solid var(--cf-orange);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--cf-dark);
+        }
+
+        .nav-logo span {
+            color: var(--cf-orange);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--cf-dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--cf-orange);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: var(--cf-dark);
+            color: var(--cf-white);
+            padding: 8rem 2rem 4rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 6px;
+            height: 100%;
+            background: var(--cf-orange);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            color: var(--cf-orange);
+            margin-bottom: 2rem;
+        }
+
+        .hero .partner-info {
+            font-size: 1rem;
+            opacity: 0.8;
+            margin-top: 2rem;
+        }
+
+        .hero .cta-buttons {
+            margin-top: 2rem;
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.8rem 2rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--cf-orange);
+            color: var(--cf-white);
+        }
+
+        .btn-primary:hover {
+            background: #d96d10;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--cf-white);
+            border: 2px solid var(--cf-white);
+        }
+
+        .btn-secondary:hover {
+            background: var(--cf-white);
+            color: var(--cf-dark);
+        }
+
+        /* Section Styling */
+        section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            background: var(--cf-orange);
+            color: var(--cf-white);
+            padding: 1rem 2rem;
+            margin: 0 -2rem 2rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--cf-dark);
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            margin: 1.5rem 0 1rem;
+            color: var(--cf-orange);
+        }
+
+        /* Comparison Tables */
+        .table-container {
+            overflow-x: auto;
+            margin: 2rem 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--cf-white);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        th {
+            background: var(--cf-dark);
+            color: var(--cf-white);
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        tr:nth-child(even) {
+            background: var(--cf-gray);
+        }
+
+        tr:hover {
+            background: var(--cf-light-orange);
+        }
+
+        .advantage {
+            color: #28a745;
+            font-weight: 600;
+        }
+
+        /* Two Column Layout */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin: 2rem 0;
+        }
+
+        .col {
+            padding: 1.5rem;
+            background: var(--cf-gray);
+            border-radius: 8px;
+        }
+
+        .col h4 {
+            color: var(--cf-orange);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .col ul {
+            list-style: none;
+        }
+
+        .col li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .col li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #28a745;
+            font-weight: bold;
+        }
+
+        .col.negative li::before {
+            content: '✗';
+            color: #dc3545;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .stat-card {
+            background: var(--cf-white);
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            text-align: center;
+            border-top: 4px solid var(--cf-orange);
+        }
+
+        .stat-card .number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--cf-orange);
+        }
+
+        .stat-card .label {
+            color: var(--cf-text);
+            margin-top: 0.5rem;
+        }
+
+        /* Win Themes */
+        .win-theme {
+            background: var(--cf-light-orange);
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-left: 4px solid var(--cf-orange);
+            border-radius: 0 8px 8px 0;
+        }
+
+        .win-theme h4 {
+            color: var(--cf-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .win-theme p {
+            font-style: italic;
+            color: var(--cf-text);
+        }
+
+        /* Objection Cards */
+        .objection-card {
+            background: var(--cf-white);
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+
+        .objection-header {
+            background: var(--cf-gray);
+            padding: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .objection-header::after {
+            content: '+';
+            font-size: 1.5rem;
+            color: var(--cf-orange);
+        }
+
+        .objection-content {
+            padding: 1rem;
+            border-top: 1px solid #ddd;
+        }
+
+        /* ICP Cards */
+        .icp-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .icp-card {
+            background: var(--cf-white);
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-top: 4px solid var(--cf-orange);
+        }
+
+        .icp-card h4 {
+            color: var(--cf-orange);
+            margin-bottom: 0.5rem;
+        }
+
+        .icp-card .tag {
+            display: inline-block;
+            background: var(--cf-light-orange);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin: 0.5rem 0;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: var(--cf-dark);
+            color: var(--cf-white);
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            color: var(--cf-white);
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 2rem auto;
+            text-align: left;
+        }
+
+        .step {
+            background: rgba(255,255,255,0.1);
+            padding: 1.5rem;
+            border-radius: 8px;
+        }
+
+        .step-number {
+            background: var(--cf-orange);
+            color: var(--cf-white);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .contact-card {
+            background: var(--cf-white);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .contact-card .role {
+            color: var(--cf-orange);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-card .name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--cf-dark);
+            color: var(--cf-white);
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .two-col {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            section {
+                padding: 2rem 1rem;
+            }
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-logo">Infinigate <span>+</span> Cloudflare</div>
+        <ul class="nav-links">
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#comparison">Comparison</a></li>
+            <li><a href="#positioning">Positioning</a></li>
+            <li><a href="#resources">Resources</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="overview">
+        <h1>Cloudflare WAF vs Imperva</h1>
+        <p class="subtitle">The Modern, Cloud-Native Security Platform</p>
+        <p style="font-size: 1.1rem; max-width: 800px; margin: 0 auto;">
+            Empower your customers with superior application security. Cloudflare's unified 
+            platform delivers 21x more network capacity, sub-15 second rule deployment, 
+            and integrated security that Imperva's legacy architecture cannot match.
+        </p>
+        <div class="cta-buttons">
+            <a href="#comparison" class="btn btn-primary">See the Comparison</a>
+            <a href="#positioning" class="btn btn-secondary">View Positioning Guide</a>
+        </div>
+        <p class="partner-info">
+            Infinigate + Cloudflare Partnership | DACH Region<br>
+            Contact: Jonas Wagner (PSE) | Isabella Huber (CAM)
+        </p>
+    </section>
+
+    <!-- Why Move Section -->
+    <section>
+        <div class="section-header">Why Customers Are Moving Away from Legacy WAFs</div>
+        
+        <div class="two-col">
+            <div class="col negative">
+                <h4>Legacy WAF Challenges (Imperva)</h4>
+                <ul>
+                    <li>Complex on-premise management</li>
+                    <li>Slow rule propagation (10-15 minutes)</li>
+                    <li>Siloed security products</li>
+                    <li>Limited threat intelligence</li>
+                    <li>Network outages from misconfigurations</li>
+                </ul>
+            </div>
+            <div class="col">
+                <h4>Modern Requirements (Cloudflare)</h4>
+                <ul>
+                    <li>Unified cloud-native platform</li>
+                    <li>Sub-15 second global deployment</li>
+                    <li>Integrated security & performance</li>
+                    <li>20% of internet traffic visibility</li>
+                    <li>Resilient anycast architecture</li>
+                </ul>
+            </div>
+        </div>
+        
+        <p style="text-align: center; margin-top: 2rem; font-size: 1.1rem; color: var(--cf-orange); font-weight: 600;">
+            Infinigate Value Add: Local DACH expertise + Cloudflare's global network
+        </p>
+    </section>
+
+    <!-- Network Scale -->
+    <section id="comparison" style="background: var(--cf-gray);">
+        <div class="section-header">Global Infrastructure Matters</div>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="number">21x</div>
+                <div class="label">More Network Capacity<br>209 Tbps vs 10 Tbps</div>
+            </div>
+            <div class="stat-card">
+                <div class="number">6x</div>
+                <div class="label">More Global POPs<br>300+ vs 50 cities</div>
+            </div>
+            <div class="stat-card">
+                <div class="number">100x</div>
+                <div class="label">More Traffic Visibility<br>20% vs 0.2% of internet</div>
+            </div>
+            <div class="stat-card">
+                <div class="number">850x</div>
+                <div class="label">More Threats Blocked Daily<br>170B vs ~200M</div>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Metric</th>
+                        <th>Cloudflare</th>
+                        <th>Imperva</th>
+                        <th>Advantage</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Network Capacity</td>
+                        <td>209 Tbps</td>
+                        <td>10 Tbps</td>
+                        <td class="advantage">21x larger</td>
+                    </tr>
+                    <tr>
+                        <td>Cities/POPs</td>
+                        <td>300+</td>
+                        <td>50</td>
+                        <td class="advantage">6x more</td>
+                    </tr>
+                    <tr>
+                        <td>Peering Relationships</td>
+                        <td>12,500+</td>
+                        <td>5,000+</td>
+                        <td class="advantage">2.5x more</td>
+                    </tr>
+                    <tr>
+                        <td>Requests/Second (peak)</td>
+                        <td>70M</td>
+                        <td>25M</td>
+                        <td class="advantage">2.8x more</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div style="background: var(--cf-white); padding: 1.5rem; border-radius: 8px; margin-top: 2rem;">
+            <h4 style="color: var(--cf-orange); margin-bottom: 1rem;">DACH Region Specific</h4>
+            <p>6 German cities with POPs: Frankfurt, Düsseldorf, Munich, Berlin, Hamburg, Stuttgart</p>
+            <p>Direct Tier-1 transit across 5 cities | Local language support through Infinigate</p>
+        </div>
+    </section>
+
+    <!-- Speed & Reliability -->
+    <section>
+        <div class="section-header">Configuration Deployment Speed & Reliability</div>
+        
+        <div class="two-col">
+            <div class="col">
+                <h4>Cloudflare</h4>
+                <ul>
+                    <li>&lt; 15 seconds global propagation</li>
+                    <li>Unified anycast architecture</li>
+                    <li>All products in all locations</li>
+                    <li>No network outages from WAF rules</li>
+                    <li>Automatic failover and redundancy</li>
+                </ul>
+            </div>
+            <div class="col negative">
+                <h4>Imperva</h4>
+                <ul>
+                    <li>10-15 minute propagation time</li>
+                    <li>Separate on-premise & cloud deployments</li>
+                    <li>Unequal capabilities across deployments</li>
+                    <li>History of network outages from customer rules</li>
+                    <li>Manual failover required</li>
+                </ul>
+            </div>
+        </div>
+        
+        <p style="text-align: center; margin-top: 2rem; font-size: 1.2rem; font-weight: 600;">
+            Key Differentiator: <span style="color: var(--cf-orange);">When you're under attack, every second matters.</span>
+        </p>
+    </section>
+
+    <!-- Technical Comparison -->
+    <section style="background: var(--cf-gray);">
+        <div class="section-header">Technical Capabilities Comparison</div>
+        
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Capability</th>
+                        <th>Cloudflare WAF</th>
+                        <th>Imperva WAF</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Request Body Inspection</td>
+                        <td>10 MB total; 128KB JSON</td>
+                        <td>Basic 'contains' operator only</td>
+                    </tr>
+                    <tr>
+                        <td>Custom Rules</td>
+                        <td>Visual builder + Expression editor</td>
+                        <td>Rule builder, limited operators</td>
+                    </tr>
+                    <tr>
+                        <td>Propagation Time (P99)</td>
+                        <td>5 seconds</td>
+                        <td>10-15 minutes</td>
+                    </tr>
+                    <tr>
+                        <td>SIEM Integration</td>
+                        <td>Full API, GraphQL, Logpush</td>
+                        <td>Splunk, ArcSight, CEF, JSON</td>
+                    </tr>
+                    <tr>
+                        <td>Expression Language</td>
+                        <td>Wireshark-inspired, powerful</td>
+                        <td>Proprietary, limited chaining</td>
+                    </tr>
+                    <tr>
+                        <td>Managed Rulesets</td>
+                        <td>OWASP CRS + Cloudflare Specials</td>
+                        <td>Backdoor, RFI, SQLi, XSS</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Platform vs Siloed -->
+    <section>
+        <div class="section-header">Integrated Platform vs Siloed Products</div>
+        
+        <div style="text-align: center; margin: 2rem 0;">
+            <h3 style="color: var(--cf-dark);">Cloudflare: One Platform, One Dashboard</h3>
+            <p style="font-size: 1.1rem; margin: 1rem 0;">
+                WAF • Bot Management • API Shield • DDoS • CDN • Zero Trust • Workers
+            </p>
+            <p style="color: var(--cf-orange); font-weight: 600;">
+                → Unified Policies → Shared Threat Intel → Single Bill → One Support Channel
+            </p>
+        </div>
+        
+        <div style="text-align: center; margin: 2rem 0; opacity: 0.7;">
+            <h3 style="color: var(--cf-dark);">Imperva: Multiple Products, Multiple Interfaces</h3>
+            <p style="font-size: 1.1rem; margin: 1rem 0;">
+                WAF (Cloud) | DDoS (Cloud) | Bot (Shape) | API (SecureSphere)
+            </p>
+            <p>
+                → Separate Interfaces → Limited Integration → Multiple Contracts
+            </p>
+        </div>
+        
+        <p style="text-align: center; font-size: 1.1rem; font-weight: 600; color: var(--cf-orange);">
+            Customer Impact: Cloudflare reduces tool sprawl and management overhead by 60%
+        </p>
+    </section>
+
+    <!-- Infinigate Value -->
+    <section style="background: var(--cf-light-orange);">
+        <div class="section-header">Infinigate Partner Value Proposition</div>
+        
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Benefit</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Local Expertise</td>
+                        <td>DACH-native team with German language support</td>
+                    </tr>
+                    <tr>
+                        <td>Pre-Sales Support</td>
+                        <td>Jonas Wagner (PSE) - Zero Trust & App Security accredited</td>
+                    </tr>
+                    <tr>
+                        <td>Fast Quotes</td>
+                        <td>Infinigate Global Services (IGS) for rapid quote turnaround</td>
+                    </tr>
+                    <tr>
+                        <td>Credit Protection</td>
+                        <td>Infinigate handles credit/financing for end customers</td>
+                    </tr>
+                    <tr>
+                        <td>Local Currency</td>
+                        <td>EUR billing in DACH region</td>
+                    </tr>
+                    <tr>
+                        <td>MSSP Capabilities</td>
+                        <td>Full MSSP bundle support for managed services</td>
+                    </tr>
+                    <tr>
+                        <td>Coverage</td>
+                        <td>Germany, Switzerland, Austria, Denmark, Finland</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Win Themes -->
+    <section id="positioning">
+        <div class="section-header">How to Position Against Imperva</div>
+        
+        <div class="win-theme">
+            <h4>1. Architecture Advantage</h4>
+            <p>"Cloudflare was built cloud-native from the start. Imperva acquired multiple companies (Distil, Shape) and their products don't integrate seamlessly."</p>
+        </div>
+        
+        <div class="win-theme">
+            <h4>2. Speed & Reliability</h4>
+            <p>"Cloudflare deploys WAF rules globally in under 15 seconds. Imperva takes 10-15 minutes. When you're under attack, every second matters."</p>
+        </div>
+        
+        <div class="win-theme">
+            <h4>3. Threat Intelligence Scale</h4>
+            <p>"Cloudflare sees 100x more traffic than Imperva. Better detection, faster response to new attack patterns."</p>
+        </div>
+        
+        <div class="win-theme">
+            <h4>4. Simplified Management</h4>
+            <p>"One dashboard for WAF, CDN, DDoS, Zero Trust, and API security. No more switching between multiple tools."</p>
+        </div>
+        
+        <div class="win-theme">
+            <h4>5. TCO Advantage</h4>
+            <p>"Cloudflare often comes in at 40-60% lower total cost of ownership compared to legacy WAF vendors."</p>
+        </div>
+    </section>
+
+    <!-- ICP Section -->
+    <section style="background: var(--cf-gray);">
+        <div class="section-header">Ideal Customer Profiles</div>
+        
+        <div class="icp-grid">
+            <div class="icp-card">
+                <h4>Imperva SecureSphere Users</h4>
+                <span class="tag">On-premise WAF approaching EOL</span>
+                <p style="margin-top: 1rem;"><strong>Conversation Starter:</strong> "Are you planning your cloud migration?"</p>
+            </div>
+            
+            <div class="icp-card">
+                <h4>Multi-Cloud Organizations</h4>
+                <span class="tag">AWS + Azure + GCP footprint</span>
+                <p style="margin-top: 1rem;"><strong>Conversation Starter:</strong> "How do you secure applications across clouds?"</p>
+            </div>
+            
+            <div class="icp-card">
+                <h4>DevOps-Heavy Companies</h4>
+                <span class="tag">CI/CD pipelines, Infrastructure as Code</span>
+                <p style="margin-top: 1rem;"><strong>Conversation Starter:</strong> "How fast can you deploy security changes?"</p>
+            </div>
+            
+            <div class="icp-card">
+                <h4>Performance-Sensitive</h4>
+                <span class="tag">Global user base, latency concerns</span>
+                <p style="margin-top: 1rem;"><strong>Conversation Starter:</strong> "What if security improved performance?"</p>
+            </div>
+            
+            <div class="icp-card">
+                <h4>Zero Trust Initiatives</h4>
+                <span class="tag">VPN replacement projects</span>
+                <p style="margin-top: 1rem;"><strong>Conversation Starter:</strong> "Why stop at network access? Secure the apps too."</p>
+            </div>
+        </div>
+        
+        <div style="background: var(--cf-white); padding: 1.5rem; border-radius: 8px; margin-top: 2rem;">
+            <h4 style="color: var(--cf-orange); margin-bottom: 1rem;">Pain Points to Probe</h4>
+            <ul style="list-style-position: inside;">
+                <li>WAF rule deployment delays</li>
+                <li>False positive management overhead</li>
+                <li>Lack of integrated DDoS protection</li>
+                <li>Separate tools for bot management</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Objections -->
+    <section>
+        <div class="section-header">Common Objections & Responses</div>
+        
+        <div class="objection-card">
+            <div class="objection-header">"Imperva has been around longer"</div>
+            <div class="objection-content">
+                True, but that means legacy architecture. Cloudflare was built cloud-native from the start—no technical debt from on-premise appliances.
+            </div>
+        </div>
+        
+        <div class="objection-card">
+            <div class="objection-header">"We're already invested in Imperva"</div>
+            <div class="objection-content">
+                We see this often. Many customers run a side-by-side PoC and find Cloudflare blocks threats Imperva misses, with fewer false positives.
+            </div>
+        </div>
+        
+        <div class="objection-card">
+            <div class="objection-header">"Our security team knows Imperva"</div>
+            <div class="objection-content">
+                Cloudflare's expression language is Wireshark-inspired. Most teams are productive within days, not weeks.
+            </div>
+        </div>
+        
+        <div class="objection-card">
+            <div class="objection-header">"Imperva has better compliance certifications"</div>
+            <div class="objection-content">
+                Cloudflare meets all major compliance requirements: SOC2, ISO 27001, PCI DSS, GDPR. We can provide detailed compliance mapping.
+            </div>
+        </div>
+        
+        <div class="objection-card">
+            <div class="objection-header">"We're using Imperva for API security too"</div>
+            <div class="objection-content">
+                Cloudflare API Shield includes discovery, schema validation, and abuse detection—all integrated with our WAF at no extra cost.
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="resources">
+        <h2>Next Steps for Resellers</h2>
+        
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h4>Get Enabled</h4>
+                <ul style="list-style: none; margin-top: 1rem;">
+                    <li>• Complete Cloudflare Partner Accreditation</li>
+                    <li>• Register for Infinigate TTT sessions</li>
+                    <li>• Access partner portal</li>
+                </ul>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">2</div>
+                <h4>Identify Opportunities</h4>
+                <ul style="list-style: none; margin-top: 1rem;">
+                    <li>• Review customer base for Imperva renewals</li>
+                    <li>• Target multi-cloud organizations</li>
+                    <li>• Look for consolidation projects</li>
+                </ul>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">3</div>
+                <h4>Engage Infinigate</h4>
+                <ul style="list-style: none; margin-top: 1rem;">
+                    <li>• Contact Isabella for account planning</li>
+                    <li>• Leverage Jonas for pre-sales</li>
+                    <li>• Request custom pricing</li>
+                </ul>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">4</div>
+                <h4>Register Deals</h4>
+                <ul style="list-style: none; margin-top: 1rem;">
+                    <li>• Use 2-tier deal registration</li>
+                    <li>• Access MDF for campaigns</li>
+                    <li>• Get 25% commission uplift</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div style="margin-top: 3rem;">
+            <a href="#contact" class="btn btn-primary" style="font-size: 1.1rem;">Contact Infinigate Team</a>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="section-header">Contact & Resources</div>
+        
+        <div class="contact-grid">
+            <div class="contact-card">
+                <div class="role">CAM</div>
+                <div class="name">Isabella Huber</div>
+                <p>Account Planning & Business Development</p>
+            </div>
+            
+            <div class="contact-card">
+                <div class="role">PSE</div>
+                <div class="name">Jonas Wagner</div>
+                <p>Technical Pre-Sales & PoC Support</p>
+            </div>
+        </div>
+        
+        <div style="background: var(--cf-gray); padding: 2rem; border-radius: 8px; margin-top: 2rem;">
+            <h3 style="text-align: center; margin-bottom: 1.5rem;">Resources</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; text-align: center;">
+                <div>
+                    <strong>Partner Portal</strong><br>
+                    <a href="https://partners.cloudflare.com" style="color: var(--cf-orange);">partners.cloudflare.com</a>
+                </div>
+                <div>
+                    <strong>Territory</strong><br>
+                    Germany, Switzerland, Austria, Denmark, Finland
+                </div>
+                <div>
+                    <strong>MSSP Price List</strong><br>
+                    Available via IGS
+                </div>
+                <div>
+                    <strong>Support</strong><br>
+                    IGS for quotes, Infinigate for technical
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>Infinigate + Cloudflare Partnership</p>
+        <p style="margin-top: 0.5rem; opacity: 0.8;">Empowering Partners with Next-Generation Application Security</p>
+        <p style="margin-top: 1rem; font-size: 0.8rem;">© 2026 | For Infinigate Authorized Partners Only</p>
+    </footer>
+</body>
+</html>

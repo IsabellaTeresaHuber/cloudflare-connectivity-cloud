@@ -1,0 +1,1897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloudflare Partner Models - Infinigate Guide</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 15mm;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.5;
+            color: #1D1F20;
+            background: #fff;
+        }
+        
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            padding: 20mm;
+            margin: 0 auto 20px;
+            background: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.05);
+            page-break-after: always;
+        }
+        
+        .page:last-child {
+            page-break-after: auto;
+        }
+        
+        /* Header Section */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            padding-bottom: 16px;
+            border-bottom: 2px solid #F6821F;
+            margin-bottom: 24px;
+        }
+        
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .logo-text {
+            font-size: 22px;
+            font-weight: 600;
+            color: #1D1F20;
+            letter-spacing: -0.5px;
+        }
+        
+        .partner-badge {
+            font-size: 11px;
+            color: #F6821F;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .doc-title {
+            text-align: right;
+        }
+        
+        .doc-title h1 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1D1F20;
+            margin-bottom: 2px;
+        }
+        
+        .doc-title p {
+            font-size: 11px;
+            color: #6B7280;
+        }
+        
+        /* Title Page */
+        .title-page {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            min-height: 75vh;
+            padding-top: 40px;
+        }
+        
+        .title-page h1 {
+            font-size: 36px;
+            font-weight: 600;
+            color: #1D1F20;
+            margin-bottom: 12px;
+            line-height: 1.2;
+        }
+        
+        .title-page h2 {
+            font-size: 18px;
+            font-weight: 400;
+            color: #6B7280;
+            margin-bottom: 32px;
+        }
+        
+        .title-page .subtitle {
+            font-size: 14px;
+            color: #6B7280;
+            max-width: 500px;
+            margin-bottom: 48px;
+            line-height: 1.6;
+        }
+        
+        .partner-overview {
+            display: flex;
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+        
+        .partner-box {
+            text-align: center;
+            padding: 20px 16px;
+            border: 1px solid #E5E7EB;
+            border-radius: 4px;
+            min-width: 120px;
+        }
+        
+        .partner-box .label {
+            font-size: 11px;
+            color: #6B7280;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+        
+        .partner-box .name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1D1F20;
+        }
+        
+        .meta-info {
+            font-size: 12px;
+            color: #6B7280;
+        }
+        
+        .meta-info strong {
+            color: #1D1F20;
+            font-weight: 500;
+        }
+        
+        /* Content Styles */
+        h2 {
+            font-size: 22px;
+            font-weight: 600;
+            color: #1D1F20;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #E5E7EB;
+        }
+        
+        h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1D1F20;
+            margin: 24px 0 12px;
+        }
+        
+        h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1D1F20;
+            margin: 16px 0 8px;
+        }
+        
+        p {
+            margin-bottom: 12px;
+            font-size: 13px;
+            line-height: 1.6;
+            color: #374151;
+        }
+        
+        /* Comparison Table */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 11px;
+        }
+        
+        .comparison-table th {
+            background: #1D1F20;
+            color: white;
+            padding: 10px 8px;
+            text-align: left;
+            font-weight: 500;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+        
+        .comparison-table th:first-child {
+            width: 22%;
+        }
+        
+        .comparison-table td {
+            padding: 10px 8px;
+            border-bottom: 1px solid #E5E7EB;
+            vertical-align: top;
+        }
+        
+        .comparison-table tr:nth-child(even) {
+            background: #F9FAFB;
+        }
+        
+        .check { color: #059669; }
+        .cross { color: #DC2626; }
+        
+        /* Feature Cards */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 20px 0;
+        }
+        
+        .feature-card {
+            background: #F9FAFB;
+            border-radius: 4px;
+            padding: 16px;
+            border-left: 3px solid #F6821F;
+        }
+        
+        .feature-card h4 {
+            margin-top: 0;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+        
+        .feature-card ul {
+            margin: 0;
+            padding-left: 16px;
+        }
+        
+        .feature-card li {
+            margin-bottom: 6px;
+            font-size: 12px;
+            color: #374151;
+        }
+        
+        /* Model Sections */
+        .model-section {
+            margin: 20px 0;
+            padding: 16px;
+            border-radius: 4px;
+            background: #F9FAFB;
+            border: 1px solid #E5E7EB;
+        }
+        
+        .model-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        
+        .model-label {
+            font-size: 11px;
+            color: #F6821F;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .model-section h3 {
+            margin: 0;
+            font-size: 15px;
+        }
+        
+        .model-section p {
+            margin: 0;
+            font-size: 12px;
+            color: #6B7280;
+        }
+        
+        .model-section ul {
+            padding-left: 20px;
+            margin: 8px 0 0;
+        }
+        
+        .model-section li {
+            margin-bottom: 6px;
+            font-size: 13px;
+        }
+        
+        /* Info Box */
+        .info-box {
+            background: #FEF3E2;
+            border-left: 3px solid #F6821F;
+            padding: 12px 16px;
+            margin: 16px 0;
+        }
+        
+        .info-box h4 {
+            margin-top: 0;
+            margin-bottom: 6px;
+            font-size: 13px;
+        }
+        
+        .info-box p {
+            margin: 0;
+            font-size: 12px;
+        }
+        
+        .info-box ul {
+            margin: 8px 0 0;
+            padding-left: 16px;
+        }
+        
+        .info-box li {
+            font-size: 12px;
+            margin-bottom: 4px;
+        }
+        
+        /* Summary Table */
+        .summary-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            font-size: 12px;
+        }
+        
+        .summary-table th {
+            background: #1D1F20;
+            color: white;
+            padding: 10px;
+            text-align: left;
+            font-weight: 500;
+            font-size: 11px;
+        }
+        
+        .summary-table td {
+            padding: 10px;
+            border: 1px solid #E5E7EB;
+        }
+        
+        .summary-table td:first-child {
+            font-weight: 500;
+            background: #F9FAFB;
+        }
+        
+        /* Recommendation Box */
+        .recommendation {
+            background: #1D1F20;
+            color: white;
+            padding: 20px;
+            border-radius: 4px;
+            margin: 24px 0;
+        }
+        
+        .recommendation h3 {
+            color: white;
+            margin-top: 0;
+            margin-bottom: 16px;
+            font-size: 16px;
+            border-bottom: 1px solid #F6821F;
+            padding-bottom: 8px;
+        }
+        
+        .recommendation-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        
+        .rec-item {
+            background: rgba(255,255,255,0.05);
+            padding: 12px;
+            border-radius: 4px;
+        }
+        
+        .rec-item h4 {
+            color: #F6821F;
+            margin-top: 0;
+            margin-bottom: 6px;
+            font-size: 12px;
+        }
+        
+        .rec-item p {
+            color: #D1D5DB;
+            margin: 0;
+            font-size: 11px;
+        }
+        
+        /* Lists */
+        ul {
+            padding-left: 20px;
+            margin: 8px 0;
+        }
+        
+        li {
+            margin-bottom: 6px;
+            font-size: 13px;
+            color: #374151;
+        }
+        
+        ol {
+            padding-left: 20px;
+            margin: 8px 0;
+        }
+        
+        ol li {
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+        
+        /* Footer */
+        .footer {
+            margin-top: 32px;
+            padding-top: 16px;
+            border-top: 1px solid #E5E7EB;
+            font-size: 10px;
+            color: #9CA3AF;
+            text-align: center;
+        }
+        
+        .page-number {
+            text-align: right;
+            font-size: 11px;
+            color: #9CA3AF;
+            margin-top: 16px;
+        }
+        
+        a {
+            color: #F6821F;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- PAGE 1: Title Page -->
+    <div class="page title-page">
+        <div class="header" style="position: absolute; top: 20mm; left: 20mm; right: 20mm; width: calc(100% - 40mm);">
+            <div class="logo-section">
+                <div class="logo-text">INFINIGATE</div>
+                <div class="partner-badge">Cloudflare Partner</div>
+            </div>
+            <div class="doc-title">
+                <p>Partner Program Guide</p>
+            </div>
+        </div>
+        
+        <h1>Cloudflare Partner Models</h1>
+        <h2>PayGO vs. Enterprise vs. Agency vs. MSP/MSSP</h2>
+        <p class="subtitle">
+            A comprehensive guide for Infinigate to understand and select the optimal Cloudflare partnership model based on business size, customer segment, and growth objectives.
+        </p>
+        
+        <div class="partner-overview">
+            <div class="partner-box">
+                <div class="label">Self-Serve</div>
+                <div class="name">PayGO</div>
+            </div>
+            <div class="partner-box">
+                <div class="label">Partner</div>
+                <div class="name">Enterprise</div>
+            </div>
+            <div class="partner-box">
+                <div class="label">Beta Program</div>
+                <div class="name">Agency</div>
+            </div>
+            <div class="partner-box">
+                <div class="label">Services</div>
+                <div class="name">MSP/MSSP</div>
+            </div>
+        </div>
+        
+        <div class="meta-info">
+            <p><strong>Prepared for:</strong> Infinigate</p>
+            <p><strong>Date:</strong> March 2026</p>
+        </div>
+        
+        <div class="footer">
+            CONFIDENTIAL - For Internal Use Only
+        </div>
+    </div>
+
+    <!-- PAGE 2: Executive Summary -->
+    <div class="page">
+        <div class="header">
+            <div class="logo-section">
+                <div class="logo-text">INFINIGATE</div>
+                <div class="partner-badge">Cloudflare Partner</div>
+            </div>
+            <div class="doc-title">
+                <h1>Executive Summary</h1>
+                <p>Partner Model Overview</p>
+            </div>
+        </div>
+        
+        <h2>Understanding Cloudflare's Partner Ecosystem</h2>
+        
+        <p>
+            Cloudflare offers multiple partnership paths designed to accommodate different business models, customer segments, and operational capabilities. This guide provides Infinigate with a comprehensive comparison of the four primary engagement models to inform strategic partnership decisions.
+        </p>
+        
+        <h3>The Four Partnership Models</h3>
+        
+        <div class="model-section">
+            <div class="model-header">
+                <div>
+                    <div class="model-label">Self-Serve</div>
+                    <h3>Pay-as-You-Go</h3>
+                </div>
+            </div>
+            <p>Direct customer purchase via Cloudflare dashboard. No partnership agreement required, but also no partner benefits or margins.</p>
+        </div>
+        
+        <div class="model-section">
+            <div class="model-header">
+                <div>
+                    <div class="model-label">Partner Program</div>
+                    <h3>Enterprise Partner Program</h3>
+                </div>
+            </div>
+            <p>The established channel partner program with tiered benefits (Select, Advanced, Elite). Requires revenue commitments and offers 30-40% discounts.</p>
+        </div>
+        
+        <div class="model-section">
+            <div class="model-header">
+                <div>
+                    <div class="model-label">Beta Program</div>
+                    <h3>Agency Program</h3>
+                </div>
+            </div>
+            <p>A self-serve beta program for agencies and small MSPs. Features multi-tenant dashboard, centralized billing, and no revenue commitments.</p>
+        </div>
+        
+        <div class="model-section">
+            <div class="model-header">
+                <div>
+                    <div class="model-label">Services Track</div>
+                    <h3>MSP/MSSP Partner Program</h3>
+                </div>
+            </div>
+            <p>Designed for partners delivering managed security services. Includes Advanced and Elite MSP tiers with specialized training and MSP-only licensing.</p>
+        </div>
+        
+        <div class="page-number">Page 2 of 8</div>
+    </div>
+
+    <!-- PAGE 3: Comparison Matrix -->
+    <div class="page">
+        <div class="header">
+            <div class="logo-section">
+                <div class="logo-text">INFINIGATE</div>
+                <div class="partner-badge">Cloudflare Partner</div>
+            </div>
+            <div class="doc-title">
+                <h1>Quick Comparison Matrix</h1>
+                <p>Side-by-Side Overview</p>
+            </div>
+        </div>
+        
+        <h2>Partner Model Comparison</h2>
+        
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Criteria</th>
+                    <th>PayGO</th>
+                    <th>Agency Program</th>
+                    <th>Enterprise Partner</th>
+                    <th>MSP/MSSP</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Target Segment</strong></td>
+                    <td>Individual customers</td>
+                    <td>SMB Agencies & Hosts</td>
+                    <td>Enterprise customers</td>
+                    <td>Managed Security Providers</td>
+                </tr>
+                <tr>
+                    <td><strong>Program Status</strong></td>
+                    <td>General Availability</td>
+                    <td>Open Beta</td>
+                    <td>General Availability</td>
+                    <td>Enhanced Program</td>
+                </tr>
+                <tr>
+                    <td><strong>Revenue Commitment</strong></td>
+                    <td class="cross">None</td>
+                    <td class="check">No commitment</td>
+                    <td class="cross">Required</td>
+                    <td class="cross">Tier dependent</td>
+                </tr>
+                <tr>
+                    <td><strong>Partner Discount</strong></td>
+                    <td class="cross">None</td>
+                    <td>~20% (Beta rate)</td>
+                    <td>30-40%</td>
+                    <td>25-50%</td>
+                </tr>
+                <tr>
+                    <td><strong>Multi-Tenant Dashboard</strong></td>
+                    <td class="cross">Not available</td>
+                    <td class="check">Included</td>
+                    <td class="check">Available</td>
+                    <td class="check">Included</td>
+                </tr>
+                <tr>
+                    <td><strong>Centralized Billing</strong></td>
+                    <td class="cross">Per-account</td>
+                    <td class="check">Single profile</td>
+                    <td class="check">Available</td>
+                    <td class="check">MSP licensing</td>
+                </tr>
+                <tr>
+                    <td><strong>Dedicated Support</strong></td>
+                    <td class="cross">Standard</td>
+                    <td class="cross">Self-serve</td>
+                    <td class="check">Tier dependent</td>
+                    <td class="check">Technical Service Manager</td>
+                </tr>
+                <tr>
+                    <td><strong>Training</strong></td>
+                    <td class="cross">Documentation</td>
+                    <td>Cloudflare University</td>
+                    <td class="check">Specialized Training</td>
+                    <td class="check">AMSP Accreditation</td>
+                </tr>
+                <tr>
+                    <td><strong>Zero Trust/SASE Focus</strong></td>
+                    <td>Self-serve only</td>
+                    <td>Self-serve only</td>
+                    <td class="check">Full portfolio</td>
+                    <td class="check">Services-first</td>
+                </tr>
+                <tr>
+                    <td><strong>Geographic Availability</strong></td>
+                    <td>Global</td>
+                    <td class="cross">Excludes APJC</td>
+                    <td>Global</td>
+                    <td>Global</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div class="info-box">
+            <h4>Key Insight for Infinigate</h4>
+            <p>The <strong>Agency Program</strong> offers an attractive entry point for smaller customers with no revenue commitments, while the <strong>MSP/MSSP Program</strong> provides the most comprehensive support for managed security services.</p>
+        </div>
+        
+        <div class="page-number">Page 3 of 8</div>
+    </div>
+
+    <!-- PAGE 4: PayGO Deep Dive -->
+    <div class="page">
+        <div class="header">
+            <div class="logo-section">
+                <div class="logo-text">INFINIGATE</div>
+                <div class="partner-badge">Cloudflare Partner</div>
+            </div>
+            <div class="doc-title">
+                <h1>PayGO Model</h1>
+                <p>Self-Serve Customer Journey</p>
+            </div>
+        </div>
+        
+        <h2>Pay-as-You-Go (Direct Customer Model)</h2>
+        
+        <p>
+            The PayGO model represents the direct customer relationship with Cloudflare, where end-users independently purchase, configure, and manage their services without partner intermediation.
+        </p>
+        
+        <h3>How It Works</h3>
+        <ul>
+            <li>Customers sign up directly at cloudflare.com</li>
+            <li>Select from Free, Pro ($20/mo), Business ($200/mo), or Enterprise plans</li>
+            <li>Self-configure via dashboard or API</li>
+            <li>Billing directly with Cloudflare</li>
+            <li>Standard support channels (community, tickets)</li>
+        </ul>
+        
+        <h3>Pricing Structure</h3>
+        
+        <table class="summary-table">
+            <thead>
+                <tr>
+                    <th>Plan</th>
+                    <th>Price</th>
+                    <th>Best For</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Free</td>
+                    <td>$0</td>
+                    <td>Personal sites, startups</td>
+                </tr>
+                <tr>
+                    <td>Pro</td>
+                    <td>$20/mo per site</td>
+                    <td>Professional websites</td>
+                </tr>
+                <tr>
+                    <td>Business</td>
+                    <td>$200/mo per site</td>
+                    <td>Small businesses, e-commerce</td>
+                </tr>
+                <tr>
+                    <td>Enterprise</td>
+                    <td>Custom pricing</td>
+                    <td>Large organizations</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <h3>Pros & Cons for Infinigate</h3>
+        
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h4>Advantages</h4>
+                <ul>
+                    <li>No partnership complexity</li>
+                    <li>Immediate customer activation</li>
+                    <li>Zero partner investment required</li>
+                </ul>
+            </div>
+            <div class="feature-card">
+                <h4>Limitations</h4>
+                <ul>
+                    <li><strong>No partner margin</strong></li>
+                    <li>No customer visibility or control</li>
+                    <li>No multi-tenant management</li>
+                    <li>Cannot provide managed services</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="info-box">
+            <h4>Important Note</h4>
+            <p>PayGO customers remain entirely under Cloudflare's direct management. Infinigate cannot apply discounts, manage billing, or provide consolidated support. This model is not recommended for partners seeking to build recurring revenue streams.</p>
+        </div>
+        
+        <div class="page-number">Page 4 of 8</div>
+    </div>
+
+    <!-- PAGE 5: Agency Program Deep Dive -->
+    <div class="page">
+        <div class="header">
+            <div class="logo-section">
+                <div class="logo-text">INFINIGATE</div>
+                <div class="partner-badge">Cloudflare Partner</div>
+            </div>
+            <div class="doc-title">
+                <h1>Agency Program</h1>
+                <p>Self-Serve Partner Platform</p>
+            </div>
+        </div>
+        
+        <h2>Agency Program (Open Beta)</h2>
+        
+        <p>
+            The Agency Program is Cloudflare's self-serve partner platform designed specifically for SMB agencies and hosting partners. It provides the tools to manage multiple client accounts without the overhead of enterprise partnership requirements.
+        </p>
+        
+        <h3>Key Features</h3>
+        
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h4>Multi-Tenant Dashboard</h4>
+                <ul>
+                    <li>Single pane of glass for all clients</li>
+                    <li>Create and manage client accounts</li>
+                    <li>Superadmin access to client configurations</li>
+                </ul>
+            </div>
+            <div class="feature-card">
+                <h4>Centralized Billing</h4>
+                <ul>
+                    <li>One billing profile for all accounts</li>
+                    <li>Simplified invoice management</li>
+                    <li>Volume-based discounting (20% beta rate)</li>
+                </ul>
+            </div>
+            <div class="feature-card">
+                <h4>No Commitments</h4>
+                <ul>
+                    <li>No minimum revenue requirements</li>
+                    <li>No upfront financial commitments</li>
+                    <li>Start small and scale organically</li>
+                </ul>
+            </div>
+            <div class="feature-card">
+                <h4>Client Management</h4>
+                <ul>
+                    <li>Invite clients as account members</li>
+                    <li>Flexible permission settings</li>
+                    <li>Self-serve product access</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="info-box">
+            <h4>Ideal Agency Partner Profile</h4>
+            <ul>
+                <li>Web development or hosting agencies</li>
+                <li>Small to mid-sized MSPs</li>
+                <li>Managed hosting providers</li>
+                <li>Digital marketing agencies with hosting services</li>
+            </ul>
+        </div>
+        
+        <h3>Limitations</h3>
+        <ul>
+            <li><strong>Geographic restriction:</strong> Not available in APJC region</li>
+            <li><strong>Product scope:</strong> Self-serve products only (no Enterprise SKUs)</li>
+            <li><strong>Support:</strong> Self-serve support model (no dedicated TAM)</li>
+            <li><strong>Beta status:</strong> Program features may evolve</li>
+        </ul>
+        
+        <h3>Getting Started</h3>
+        <ol>
+            <li>Apply at cloudflare.com/cloudflare-partners-self-serve-program-open-beta/</li>
+            <li>Provide agency details and expected volume</li>
+            <li>Complete beta onboarding</li>
+            <li>Access Tenant Platform dashboard</li>
+        </ol>
+        <p><strong>Contact:</strong> <a href="mailto:agency@cloudflare.com">agency@cloudflare.com</a></p>
+        
+        <div class="page-number">Page 5 of 8</div>
+    </div>
+
+    <!-- PAGE 6: Enterprise Partner -->
+    <div class="page">
+        <div class="header">
+            <div class="logo-section">
+                <div class="logo-text">INFINIGATE</div>
+                <div class="partner-badge">Cloudflare Partner</div>
+            </div>
+            <div class="doc-title">
+                <h1>Enterprise Partner</h1>
+                <p>PowerUP Partner Program</p>
+            </div>
+        </div>
+        
+        <h2>Enterprise Partner Program</h2>
+        
+        <p>
+            The PowerUP Partner Program is Cloudflare's traditional channel program, offering four flexible routes-to-market with tiered benefits based on revenue commitment and partner capability.
+        </p>
+        
+        <h3>Program Tiers</h3>
+        
+        <table class="summary-table">
+            <thead>
+                <tr>
+                    <th>Tier</th>
+                    <th>Discount</th>
+                    <th>Key Benefits</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Select</td>
+                    <td>30%</td>
+                    <td>Basic partner portal, training access</td>
+                </tr>
+                <tr>
+                    <td>Advanced</td>
+                    <td>35%</td>
+                    <td>Dedicated support, marketing resources</td>
+                </tr>
+                <tr>
+                    <td>Elite</td>
+                    <td>40%</td>
+                    <td>Partner Success Manager, executive access</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <h3>Four Routes to Market</h3>
+        
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h4>1. Resell</h4>
+                <p style="font-size: 12px;">Purchase Cloudflare services and resell to end customers with partner margin.</p>
+            </div>
+            <div class="feature-card">
+                <h4>2. Manage</h4>
+                <p style="font-size: 12px;">Provide managed services on top of Cloudflare infrastructure.</p>
+            </div>
+            <div class="feature-card">
+                <h4>3. Distribute</h4>
+                <p style="font-size: 12px;">Enable other partners to sell Cloudflare through your distribution network.</p>
+            </div>
+            <div class="feature-card">
+                <h4>4. Consult</h4>
+                <p style="font-size: 12px;">Provide professional services and advisory around Cloudflare implementations.</p>
+            </div>
+        </div>
+        
+        <h3>Benefits</h3>
+        <ul>
+            <li>Full portfolio access (including Enterprise SKUs)</li>
+            <li>Dedicated Partner Success Manager (Advanced/Elite)</li>
+            <li>Specialized training through Cloudflare University</li>
+            <li>Marketing development funds (tier dependent)</li>
+            <li>Deal registration protection</li>
+        </ul>
+        
+        <div class="info-box">
+            <h4>Requirements</h4>
+            <p>Enterprise partnership requires signed agreements, revenue commitments, and demonstrated sales/technical capabilities. This path is best suited for established partners with predictable enterprise customer pipelines.</p>
+        </div>
+        
+        <h3>Getting Started</h3>
+        <p><strong>Partner Portal:</strong> <a href="http://portal.cloudflarepartners.com">portal.cloudflarepartners.com</a></p>
+        
+        <div class="page-number">Page 6 of 8</div>
+    </div>
+
+    <!-- PAGE 7: MSP/MSSP Program -->
+    <div class="page">
+        <div class="header">
+            <div class="logo-section">
+                <div class="logo-text">INFINIGATE</div>
+                <div class="partner-badge">Cloudflare Partner</div>
+            </div>
+            <div class="doc-title">
+                <h1>MSP/MSSP Program</h1>
+                <p>Managed Services Partner Track</p>
+            </div>
+        </div>
+        
+        <h2>MSP/MSSP Partner Program</h2>
+        
+        <p>
+            The Managed Services Partner Program is specifically designed for partners delivering managed security, SASE, and Zero Trust services. It provides a services-first approach with specialized tooling and support for operationalizing Cloudflare at scale.
+        </p>
+        
+        <h3>Program Tiers</h3>
+        
+        <table class="summary-table">
+            <thead>
+                <tr>
+                    <th>Tier</th>
+                    <th>Target</th>
+                    <th>Discount</th>
+                    <th>Key Features</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Advanced MSP</td>
+                    <td>Small-mid MSPs</td>
+                    <td>25-30%</td>
+                    <td>Platform tools, AMSP accreditation</td>
+                </tr>
+                <tr>
+                    <td>Elite MSP</td>
+                    <td>Global partners</td>
+                    <td>40-50%</td>
+                    <td>Dedicated resources, executive access, joint GTM</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <h3>Advanced Managed Services Partners</h3>
+        <p>
+            The entry point for partners providing managed IT services for small to midsize organizations. Designed for partners who are fanatical about providing the best customer experience by leveraging Cloudflare's extensive platform.
+        </p>
+        <ul>
+            <li>Access to tools that embed Cloudflare into service offerings</li>
+            <li>Outcome-based SASE and Zero Trust solutions</li>
+            <li>AMSP (Advanced Managed Services Partner) accreditation</li>
+        </ul>
+        
+        <h3>Elite Managed Services Partners</h3>
+        <p>
+            Reserved for global partners with resource-intense engagement in IT consulting, advisory, and large-scale services in the Large Enterprise segment.
+        </p>
+        <ul>
+            <li>Named Partner Success Manager</li>
+            <li>Dedicated technical and sales resources</li>
+            <li>Executive leadership access</li>
+            <li>Joint go-to-market programs</li>
+        </ul>
+        
+        <h3>Unique MSP Benefits</h3>
+        
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h4>MSP-Only Licensing</h4>
+                <p style="font-size: 12px;">Special licensing plans designed for managed services delivery models with flexible consumption options.</p>
+            </div>
+            <div class="feature-card">
+                <h4>Tenant API Provisioning</h4>
+                <p style="font-size: 12px;">Programmatic account creation and management at scale for multi-customer environments.</p>
+            </div>
+        </div>
+        
+        <div class="page-number">Page 7 of 8</div>
+    </div>
+
+    <!-- PAGE 8: Recommendations -->
+    <div class="page">
+        <div class="header">
+            <div class="logo-section">
+                <div class="logo-text">INFINIGATE</div>
+                <div class="partner-badge">Cloudflare Partner</div>
+            </div>
+            <div class="doc-title">
+                <h1>Recommendations</h1>
+                <p>Strategic Guidance for Infinigate</p>
+            </div>
+        </div>
+        
+        <h2>Recommended Partnership Strategy</h2>
+        
+        <p>
+            Based on Infinigate's position as a value-added distributor serving the DACH region, we recommend a tiered approach that aligns partnership models with customer segments.
+        </p>
+        
+        <div class="recommendation">
+            <h3>Strategic Recommendation: Dual Track Approach</h3>
+            
+            <div class="recommendation-grid">
+                <div class="rec-item">
+                    <h4>For SMB/Agency Customers</h4>
+                    <p><strong>Agency Program</strong></p>
+                    <p style="margin-top: 4px;">Use the Agency Program beta to onboard smaller customers with minimal commitment. Ideal for web agencies, hosting partners, and small MSPs in your ecosystem.</p>
+                </div>
+                <div class="rec-item">
+                    <h4>For Enterprise Customers</h4>
+                    <p><strong>MSP/MSSP Elite</strong></p>
+                    <p style="margin-top: 4px;">Pursue Elite MSP status for maximum margins (40-50%) and dedicated support. Focus on SASE, Zero Trust, and managed security services.</p>
+                </div>
+                <div class="rec-item">
+                    <h4>Quick Start Option</h4>
+                    <p><strong>Agency Program First</strong></p>
+                    <p style="margin-top: 4px;">Begin with Agency Program for immediate access to multi-tenant tools and 20% margins while building toward Enterprise/MSP tracks.</p>
+                </div>
+                <div class="rec-item">
+                    <h4>Long-Term Target</h4>
+                    <p><strong>Multi-Tier Partnership</strong></p>
+                    <p style="margin-top: 4px;">Maintain Agency track for volume SMB business while building Elite MSP practice for high-value managed security services.</p>
+                </div>
+            </div>
+        </div>
+        
+        <h3>Decision Matrix by Customer Type</h3>
+        
+        <table class="summary-table">
+            <thead>
+                <tr>
+                    <th>Customer Profile</th>
+                    <th>Recommended Model</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Web agencies, small hosts</td>
+                    <td>Agency Program - No commitment, multi-tenant dashboard</td>
+                </tr>
+                <tr>
+                    <td>Mid-market (100-1000 users)</td>
+                    <td>Advanced MSP - Services-first approach, SASE focus</td>
+                </tr>
+                <tr>
+                    <td>Enterprise (1000+ users)</td>
+                    <td>Elite MSP or Enterprise - Highest margins, dedicated support</td>
+                </tr>
+                <tr>
+                    <td>Security-focused customers</td>
+                    <td>MSP/MSSP Track - Security accreditation, SOC integration</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <h3>Immediate Action Items</h3>
+        <ol>
+            <li><strong>Apply for Agency Program</strong> - Low barrier to entry, immediate multi-tenant capabilities</li>
+            <li><strong>Evaluate MSP Accreditation</strong> - Review AMSP requirements for managed services track</li>
+            <li><strong>Engage Cloudflare Partner Team</strong> - Discuss Elite MSP path and joint GTM opportunities</li>
+            <li><strong>Assess Customer Base</strong> - Segment existing customers by size and security needs</li>
+        </ol>
+        
+        <div class="info-box">
+            <h4>Next Steps</h4>
+            <p><strong>Agency Program:</strong> <a href="mailto:agency@cloudflare.com">agency@cloudflare.com</a><br>
+            <strong>Enterprise/MSP:</strong> <a href="http://portal.cloudflarepartners.com">portal.cloudflarepartners.com</a></p>
+        </div>
+        
+        <div class="footer">
+            <p>CONFIDENTIAL - For Internal Use Only | Infinigate Cloudflare Partnership Guide | March 2026</p>
+            <p>This document is based on publicly available Cloudflare partner program information. Please verify current program details with your Cloudflare partner representative.</p>
+        </div>
+        
+        <div class="page-number">Page 8 of 8</div>
+    </div>
+</body>
+</html>
+<body>
+    <!-- PAGE 1: Title Page -->
+    <div class="page title-page">
+        <div class="header" style="position: absolute; top: 25mm; left: 25mm; right: 25mm; width: calc(100% - 50mm);">
+            <div class="logo-section">
+                <div class="infinigate-logo">INFINIGATE</div>
+                <div class="cloudflare-badge">Partner</div>
+            </div>
+            <div class="doc-title">
+                <p>Partner Program Guide</p>
+            </div>
+        </div>
+        
+        <h1>Cloudflare Partner Models</h1>
+        <h2>PayGO vs. Enterprise vs. Agency vs. MSP/MSSP</h2>
+        <p class="subtitle">
+            A comprehensive guide for Infinigate to understand and select the optimal Cloudflare partnership model 
+            based on business size, customer segment, and growth objectives.
+        </p>
+        
+        <div class="partner-icons">
+            <div class="partner-icon paygo">PayGO<br>Self-Serve</div>
+            <div class="partner-icon enterprise">Enterprise<br>Partner</div>
+            <div class="partner-icon agency">Agency<br>Program</div>
+            <div class="partner-icon msp">MSP/MSSP<br>Services</div>
+        </div>
+        
+        <div style="margin-top: 60px; font-size: 14px; color: #666;">
+            <p><strong>Prepared for:</strong> Infinigate</p>
+            <p><strong>Date:</strong> March 2026</p>
+        </div>
+        
+        <div class="footer">
+            CONFIDENTIAL - For Internal Use Only | Infinigate Cloudflare Partnership Guide
+        </div>
+    </div>
+
+    <!-- PAGE 2: Executive Summary -->
+    <div class="page">
+        <div class="header">
+            <div class="logo-section">
+                <div class="infinigate-logo">INFINIGATE</div>
+                <div class="cloudflare-badge">Partner</div>
+            </div>
+            <div class="doc-title">
+                <h1>Executive Summary</h1>
+                <p>Partner Model Overview</p>
+            </div>
+        </div>
+        
+        <h2>Understanding Cloudflare's Partner Ecosystem</h2>
+        
+        <p>
+            Cloudflare offers multiple partnership paths designed to accommodate different business models, 
+            customer segments, and operational capabilities. This guide provides Infinigate with a comprehensive 
+            comparison of the four primary engagement models to inform strategic partnership decisions.
+        </p>
+        
+        <h3>The Four Partnership Models</h3>
+        
+        <div class="model-section">
+            <div class="model-header">
+                <div class="model-badge paygo">PayGO</div>
+                <div>
+                    <h3>Pay-as-You-Go (Self-Serve)</h3>
+                    <p style="margin: 0; font-size: 13px; color: #666;">Direct customer purchase via Cloudflare dashboard</p>
+                </div>
+            </div>
+            <p>
+                The entry-level model where customers independently purchase and manage Cloudflare services 
+                through the self-serve dashboard. No partnership agreement required, but also no partner benefits 
+                or margins.
+            </p>
+        </div>
+        
+        <div class="model-section">
+            <div class="model-header">
+                <div class="model-badge enterprise">Enterprise</div>
+                <div>
+                    <h3>Enterprise Partner Program</h3>
+                    <p style="margin: 0; font-size: 13px; color: #666;">Traditional reseller with revenue commitments</p>
+                </div>
+            </div>
+            <p>
+                The established channel partner program with tiered benefits (Select, Advanced, Elite). 
+                Requires revenue commitments and offers 30-40% discounts along with dedicated support 
+                and sales resources.
+            </p>
+        </div>
+        
+        <div class="model-section">
+            <div class="model-header">
+                <div class="model-badge agency">Agency</div>
+                <div>
+                    <h3>Agency Program (Beta)</h3>
+                    <p style="margin: 0; font-size: 13px; color: #666;">Self-serve multi-tenant platform for SMBs</p>
+                </div>
+            </div>
+            <p>
+                A self-serve beta program specifically designed for agencies and small MSPs. Features 
+                a multi-tenant dashboard, centralized billing, ~20% discounts, and no revenue commitments.
+            </p>
+        </div>
+        
+        <div class="model-section">
+            <div class="model-header">
+                <div class="model-badge msp">MSP/MSSP</div>
+                <div>
+                    <h3>Managed Services Partner Program</h3>
+                    <p style="margin: 0; font-size: 13px; color: #666;">Services-first approach with specialized tiers</p>
+                </div>
+            </div>
+            <p>
+                Designed for partners delivering managed security services. Includes Advanced and Elite 
+                MSP tiers with specialized training, tenant API provisioning, and MSP-only licensing plans.
+            </p>
+        </div>
+        
+        <div class="page-number">Page 2 of 8</div>
+    </div>
+
+    <!-- PAGE 3: Comparison Matrix -->
+    <div class="page">
+        <div class="header">
+            <div class="logo-section">
+                <div class="infinigate-logo">INFINIGATE</div>
+                <div class="cloudflare-badge">Partner</div>
+            </div>
+            <div class="doc-title">
+                <h1>Quick Comparison Matrix</h1>
+                <p>Side-by-Side Overview</p>
+            </div>
+        </div>
+        
+        <h2>Partner Model Comparison</h2>
+        
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Criteria</th>
+                    <th>PayGO</th>
+                    <th>Agency Program</th>
+                    <th>Enterprise Partner</th>
+                    <th>MSP/MSSP</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Target Segment</strong></td>
+                    <td>Individual customers</td>
+                    <td>SMB Agencies & Hosts</td>
+                    <td>Enterprise customers</td>
+                    <td>Managed Security Providers</td>
+                </tr>
+                <tr>
+                    <td><strong>Program Status</strong></td>
+                    <td>General Availability</td>
+                    <td>Open Beta</td>
+                    <td>General Availability</td>
+                    <td>Enhanced Program</td>
+                </tr>
+                <tr>
+                    <td><strong>Revenue Commitment</strong></td>
+                    <td class="cross">None (N/A)</td>
+                    <td class="check">No commitment</td>
+                    <td class="cross">Yes - Required</td>
+                    <td class="cross">Yes - Tier dependent</td>
+                </tr>
+                <tr>
+                    <td><strong>Partner Discount</strong></td>
+                    <td class="cross">No discount</td>
+                    <td>~20% (Beta rate)</td>
+                    <td>30-40%</td>
+                    <td>25-50% (Tier based)</td>
+                </tr>
+                <tr>
+                    <td><strong>Multi-Tenant Dashboard</strong></td>
+                    <td class="cross">Not available</td>
+                    <td class="check">Yes - Included</td>
+                    <td class="check">Yes - Available</td>
+                    <td class="check">Yes - Included</td>
+                </tr>
+                <tr>
+                    <td><strong>Centralized Billing</strong></td>
+                    <td class="cross">Per-account billing</td>
+                    <td class="check">Yes - Single profile</td>
+                    <td class="check">Yes - Available</td>
+                    <td class="check">Yes - MSP licensing</td>
+                </tr>
+                <tr>
+                    <td><strong>Dedicated Support</strong></td>
+                    <td class="cross">Standard support</td>
+                    <td class="cross">Self-serve</td>
+                    <td class="check">Yes - Tier dependent</td>
+                    <td class="check">Yes - Technical Service Manager</td>
+                </tr>
+                <tr>
+                    <td><strong>Training & Enablement</strong></td>
+                    <td class="cross">Documentation only</td>
+                    <td>Cloudflare University</td>
+                    <td class="check">Specialized Training</td>
+                    <td class="check">AMSP Accreditation</td>
+                </tr>
+                <tr>
+                    <td><strong>Zero Trust/SASE Focus</strong></td>
+                    <td>Self-serve products</td>
+                    <td>Self-serve products</td>
+                    <td class="check">Full portfolio</td>
+                    <td class="check">Services-first approach</td>
+                </tr>
+                <tr>
+                    <td><strong>Account Resources</strong></td>
+                    <td class="cross">None</td>
+                    <td class="cross">Self-serve only</td>
+                    <td class="check">Partner Success Manager</td>
+                    <td class="check">Dedicated Technical Manager</td>
+                </tr>
+                <tr>
+                    <td><strong>API Access</strong></td>
+                    <td>Limited</td>
+                    <td class="check">Tenant API</td>
+                    <td class="check">Full API access</td>
+                    <td class="check">Tenant API + Provisioning</td>
+                </tr>
+                <tr>
+                    <td><strong>Geographic Availability</strong></td>
+                    <td>Global</td>
+                    <td class="cross">Excludes APJC region</td>
+                    <td>Global</td>
+                    <td>Global</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div class="info-box">
+            <h4>Key Insight for Infinigate</h4>
+            <p>
+                The <strong>Agency Program</strong> offers an attractive entry point for smaller customers with no revenue 
+                commitments, while the <strong>MSP/MSSP Program</strong> provides the most comprehensive support for 
+                managed security services with services-first approach and dedicated resources.
+            </p>
+        </div>
+        
+        <div class="page-number">Page 3 of 8</div>
+    </div>
+
+    <!-- PAGE 4: PayGO Deep Dive -->
+    <div class="page">
+        <div class="header">
+            <div class="logo-section">
+                <div class="infinigate-logo">INFINIGATE</div>
+                <div class="cloudflare-badge">Partner</div>
+            </div>
+            <div class="doc-title">
+                <h1>PayGO Model</h1>
+                <p>Self-Serve Customer Journey</p>
+            </div>
+        </div>
+        
+        <h2>Pay-as-You-Go (Direct Customer Model)</h2>
+        
+        <p>
+            The PayGO model represents the direct customer relationship with Cloudflare, where end-users 
+            independently purchase, configure, and manage their services without partner intermediation.
+        </p>
+        
+        <h3>How It Works</h3>
+        <ul>
+            <li>Customers sign up directly at cloudflare.com</li>
+            <li>Select from Free, Pro ($20/mo), Business ($200/mo), or Enterprise plans</li>
+            <li>Self-configure via dashboard or API</li>
+            <li>Billing directly with Cloudflare</li>
+            <li>Standard support channels (community, tickets)</li>
+        </ul>
+        
+        <h3>Pricing Structure</h3>
+        
+        <table class="summary-table">
+            <thead>
+                <tr>
+                    <th>Plan</th>
+                    <th>Price</th>
+                    <th>Best For</th>
+                    <th>Key Features</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Free</td>
+                    <td>$0</td>
+                    <td>Personal sites, startups</td>
+                    <td>Basic DDoS, CDN, SSL</td>
+                </tr>
+                <tr>
+                    <td>Pro</td>
+                    <td>$20/mo per site</td>
+                    <td>Professional websites</td>
+                    <td>WAF, image optimization, mobile optimization</td>
+                </tr>
+                <tr>
+                    <td>Business</td>
+                    <td>$200/mo per site</td>
+                    <td>Small businesses, e-commerce</td>
+                    <td>Custom SSL, PCI compliance, advanced security</td>
+                </tr>
+                <tr>
+                    <td>Enterprise</td>
+                    <td>Custom pricing</td>
+                    <td>Large organizations</td>
+                    <td>Dedicated support, advanced configurations, SLAs</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <h3>Pros & Cons for Infinigate</h3>
+        
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h4>Advantages</h4>
+                <ul>
+                    <li>No partnership complexity</li>
+                    <li>Immediate customer activation</li>
+                    <li>Zero partner investment required</li>
+                    <li>Customers can upgrade anytime</li>
+                </ul>
+            </div>
+            <div class="feature-card">
+                <h4>Limitations</h4>
+                <ul>
+                    <li><strong>No partner margin</strong> - revenue goes to Cloudflare</li>
+                    <li>No customer visibility or control</li>
+                    <li>No multi-tenant management</li>
+                    <li>Cannot provide managed services</li>
+                    <li>Limited support capabilities</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="info-box warning">
+            <h4>Important Note</h4>
+            <p>
+                PayGO customers remain entirely under Cloudflare's direct management. Infinigate cannot 
+                apply discounts, manage billing, or provide consolidated support. This model is not recommended 
+                for partners seeking to build recurring revenue streams.
+            </p>
+        </div>
+        
+        <div class="page-number">Page 4 of 8</div>
+    </div>
+
+    <!-- PAGE 5: Agency Program Deep Dive -->
+    <div class="page">
+        <div class="header">
+            <div class="logo-section">
+                <div class="infinigate-logo">INFINIGATE</div>
+                <div class="cloudflare-badge">Partner</div>
+            </div>
+            <div class="doc-title">
+                <h1>Agency Program</h1>
+                <p>Self-Serve Partner Platform</p>
+            </div>
+        </div>
+        
+        <h2>Agency Program (Open Beta)</h2>
+        
+        <p>
+            The Agency Program is Cloudflare's self-serve partner platform designed specifically for 
+            SMB agencies and hosting partners. It provides the tools to manage multiple client accounts 
+            without the overhead of enterprise partnership requirements.
+        </p>
+        
+        <h3>Key Features</h3>
+        
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h4>Multi-Tenant Dashboard</h4>
+                <ul>
+                    <li>Single pane of glass for all clients</li>
+                    <li>Create and manage client accounts</li>
+                    <li>Superadmin access to client configurations</li>
+                    <li>Tenant API for automation</li>
+                </ul>
+            </div>
+            <div class="feature-card">
+                <h4>Centralized Billing</h4>
+                <ul>
+                    <li>One billing profile for all accounts</li>
+                    <li>Simplified invoice management</li>
+                    <li>Volume-based discounting (20% beta rate)</li>
+                    <li>Pass-through billing to clients</li>
+                </ul>
+            </div>
+            <div class="feature-card">
+                <h4>No Commitments</h4>
+                <ul>
+                    <li>No minimum revenue requirements</li>
+                    <li>No upfront financial commitments</li>
+                    <li>Start small and scale organically</li>
+                    <li>Perfect for testing market demand</li>
+                </ul>
+            </div>
+            <div class="feature-card">
+                <h4>Client Management</h4>
+                <ul>
+                    <li>Invite clients as account members</li>
+                    <li>Flexible permission settings</li>
+                    <li>White-label capabilities</li>
+                    <li>Self-serve product access</li>
+                </ul>
+            </div>
+        </div>
+        
+        <h3>Program Criteria</h3>
+        
+        <div class="info-box">
+            <h4>Ideal Agency Partner Profile</h4>
+            <ul style="margin-top: 10px;">
+                <li>Web development or hosting agencies</li>
+                <li>Small to mid-sized MSPs</li>
+                <li>Managed hosting providers</li>
+                <li>Digital marketing agencies with hosting services</li>
+            </ul>
+        </div>
+        
+        <h3>Limitations</h3>
+        <ul>
+            <li><strong>Geographic restriction:</strong> Not available in APJC region</li>
+            <li><strong>Product scope:</strong> Self-serve products only (no Enterprise SKUs)</li>
+            <li><strong>Support:</strong> Self-serve support model (no dedicated TAM)</li>
+            <li><strong>Beta status:</strong> Program features may evolve</li>
+        </ul>
+        
+        <h3>Getting Started</h3>
+        
+        <div class="model-section">
+            <p><strong>Application Process:</strong></p>
+            <ol style="margin-top: 10px; padding-left: 20px;">
+                <li>Apply at cloudflare.com/cloudflare-partners-self-serve-program-open-beta/</li>
+                <li>Provide agency details and expected volume</li>
+                <li>Complete beta onboarding (enabling throughout 2025-2026)</li>
+                <li>Access Tenant Platform dashboard</li>
+                <li>Begin provisioning client accounts</li>
+            </ol>
+            <p style="margin-top: 15px;"><strong>Contact:</strong> <a href="mailto:agency@cloudflare.com">agency@cloudflare.com</a></p>
+        </div>
+        
+        <div class="page-number">Page 5 of 8</div>
+    </div>
+
+    <!-- PAGE 6: Enterprise Partner -->
+    <div class="page">
+        <div class="header">
+            <div class="logo-section">
+                <div class="infinigate-logo">INFINIGATE</div>
+                <div class="cloudflare-badge">Partner</div>
+            </div>
+            <div class="doc-title">
+                <h1>Enterprise Partner</h1>
+                <p>PowerUP Partner Program</p>
+            </div>
+        </div>
+        
+        <h2>Enterprise Partner Program</h2>
+        
+        <p>
+            The PowerUP Partner Program is Cloudflare's traditional channel program, offering four flexible 
+            routes-to-market with tiered benefits based on revenue commitment and partner capability.
+        </p>
+        
+        <h3>Program Tiers</h3>
+        
+        <table class="summary-table">
+            <thead>
+                <tr>
+                    <th>Tier</th>
+                    <th>Discount</th>
+                    <th>Revenue Commitment</th>
+                    <th>Key Benefits</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Select</td>
+                    <td>30%</td>
+                    <td>Entry level</td>
+                    <td>Basic partner portal, training access</td>
+                </tr>
+                <tr>
+                    <td>Advanced</td>
+                    <td>35%</td>
+                    <td>Moderate</td>
+                    <td>Dedicated support, marketing resources</td>
+                </tr>
+                <tr>
+                    <td>Elite</td>
+                    <td>40%</td>
+                    <td>High</td>
+                    <td>Partner Success Manager, executive access</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <h3>Four Routes to Market</h3>
+        
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h4>1. Resell</h4>
+                <p style="font-size: 13px;">Purchase Cloudflare services and resell to end customers with partner margin.</p>
+            </div>
+            <div class="feature-card">
+                <h4>2. Manage</h4>
+                <p style="font-size: 13px;">Provide managed services on top of Cloudflare infrastructure.</p>
+            </div>
+            <div class="feature-card">
+                <h4>3. Distribute</h4>
+                <p style="font-size: 13px;">Enable other partners to sell Cloudflare through your distribution network.</p>
+            </div>
+            <div class="feature-card">
+                <h4>4. Consult</h4>
+                <p style="font-size: 13px;">Provide professional services and advisory around Cloudflare implementations.</p>
+            </div>
+        </div>
+        
+        <h3>Benefits</h3>
+        <ul>
+            <li>Full portfolio access (including Enterprise SKUs)</li>
+            <li>Dedicated Partner Success Manager (Advanced/Elite)</li>
+            <li>Specialized training through Cloudflare University</li>
+            <li>Marketing development funds (tier dependent)</li>
+            <li>Sales support and lead sharing</li>
+            <li>Technical pre-sales assistance</li>
+            <li>Deal registration protection</li>
+        </ul>
+        
+        <div class="info-box warning">
+            <h4>Requirements</h4>
+            <p>
+                Enterprise partnership requires signed agreements, revenue commitments, and demonstrated 
+                sales/technical capabilities. This path is best suited for established partners with 
+                predictable enterprise customer pipelines.
+            </p>
+        </div>
+        
+        <h3>Getting Started</h3>
+        <p>
+            <strong>Partner Portal:</strong> <a href="http://portal.cloudflarepartners.com">portal.cloudflarepartners.com</a><br>
+            Complete partner application with business details, target segments, and revenue projections.
+        </p>
+        
+        <div class="page-number">Page 6 of 8</div>
+    </div>
+
+    <!-- PAGE 7: MSP/MSSP Program -->
+    <div class="page">
+        <div class="header">
+            <div class="logo-section">
+                <div class="infinigate-logo">INFINIGATE</div>
+                <div class="cloudflare-badge">Partner</div>
+            </div>
+            <div class="doc-title">
+                <h1>MSP/MSSP Program</h1>
+                <p>Managed Services Partner Track</p>
+            </div>
+        </div>
+        
+        <h2>MSP/MSSP Partner Program</h2>
+        
+        <p>
+            The Managed Services Partner Program is specifically designed for partners delivering managed 
+            security, SASE, and Zero Trust services. It provides a services-first approach with specialized 
+            tooling and support for operationalizing Cloudflare at scale.
+        </p>
+        
+        <h3>Program Tiers</h3>
+        
+        <table class="summary-table">
+            <thead>
+                <tr>
+                    <th>Tier</th>
+                    <th>Target</th>
+                    <th>Discount</th>
+                    <th>Key Features</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Advanced MSP</td>
+                    <td>Small-mid MSPs</td>
+                    <td>25-30%</td>
+                    <td>Platform tools, AMSP accreditation</td>
+                </tr>
+                <tr>
+                    <td>Elite MSP</td>
+                    <td>Global partners</td>
+                    <td>40-50%</td>
+                    <td>Dedicated resources, executive access, joint GTM</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <h3>Advanced Managed Services Partners</h3>
+        <p>
+            The entry point for partners providing managed IT services for small to midsize organizations. 
+            Designed for partners who are fanatical about providing the best customer experience by leveraging 
+            Cloudflare's extensive platform.
+        </p>
+        <ul>
+            <li>Access to tools that embed Cloudflare into service offerings</li>
+            <li>Outcome-based SASE and Zero Trust solutions</li>
+            <li>AMSP (Advanced Managed Services Partner) accreditation</li>
+            <li>Technical Services Manager support</li>
+        </ul>
+        
+        <h3>Elite Managed Services Partners</h3>
+        <p>
+            Reserved for global partners with resource-intense engagement in IT consulting, advisory, and 
+            large-scale services in the Large Enterprise segment.
+        </p>
+        <ul>
+            <li>Named Partner Success Manager</li>
+            <li>Dedicated technical and sales resources</li>
+            <li>Executive leadership access</li>
+            <li>Joint go-to-market programs</li>
+            <li>Marketing development funds</li>
+        </ul>
+        
+        <h3>Unique MSP Benefits</h3>
+        
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h4>MSP-Only Licensing</h4>
+                <p style="font-size: 13px;">Special licensing plans designed for managed services delivery models with flexible consumption options.</p>
+            </div>
+            <div class="feature-card">
+                <h4>Tenant API Provisioning</h4>
+                <p style="font-size: 13px;">Programmatic account creation and management at scale for multi-customer environments.</p>
+            </div>
+            <div class="feature-card">
+                <h4>Services-Only Path</h4>
+                <p style="font-size: 13px;">Invite-only track for professional services without resale requirements (implementation, migration, assessments).</p>
+            </div>
+            <div class="feature-card">
+                <h4>Security Focus</h4>
+                <p style="font-size: 13px;">Specialized security training, threat intelligence sharing, and MSSP-optimized configurations.</p>
+            </div>
+        </div>
+        
+        <h3>Ideal For</h3>
+        <ul>
+            <li>Managed Security Service Providers (MSSPs)</li>
+            <li>SASE/Zero Trust managed service providers</li>
+            <li>Network transformation consultants</li>
+            <li>Security operations centers (SOCs)</li>
+        </ul>
+        
+        <div class="page-number">Page 7 of 8</div>
+    </div>
+
+    <!-- PAGE 8: Recommendations -->
+    <div class="page">
+        <div class="header">
+            <div class="logo-section">
+                <div class="infinigate-logo">INFINIGATE</div>
+                <div class="cloudflare-badge">Partner</div>
+            </div>
+            <div class="doc-title">
+                <h1>Recommendations</h1>
+                <p>Strategic Guidance for Infinigate</p>
+            </div>
+        </div>
+        
+        <h2>Recommended Partnership Strategy</h2>
+        
+        <p>
+            Based on Infinigate's position as a value-added distributor serving the DACH region, 
+            we recommend a tiered approach that aligns partnership models with customer segments.
+        </p>
+        
+        <div class="recommendation">
+            <h3>Strategic Recommendation: Dual Track Approach</h3>
+            
+            <div class="recommendation-grid">
+                <div class="rec-item">
+                    <h4>For SMB/Agency Customers</h4>
+                    <p style="font-size: 13px; margin-bottom: 10px;"><strong>Agency Program</strong></p>
+                    <p style="font-size: 12px;">
+                        Use the Agency Program beta to onboard smaller customers with minimal commitment. 
+                        Ideal for web agencies, hosting partners, and small MSPs in your ecosystem.
+                    </p>
+                </div>
+                <div class="rec-item">
+                    <h4>For Enterprise Customers</h4>
+                    <p style="font-size: 13px; margin-bottom: 10px;"><strong>MSP/MSSP Elite</strong></p>
+                    <p style="font-size: 12px;">
+                        Pursue Elite MSP status for maximum margins (40-50%) and dedicated support. 
+                        Focus on SASE, Zero Trust, and managed security services for large enterprises.
+                    </p>
+                </div>
+                <div class="rec-item">
+                    <h4>Quick Start Option</h4>
+                    <p style="font-size: 13px; margin-bottom: 10px;"><strong>Agency Program First</strong></p>
+                    <p style="font-size: 12px;">
+                        Begin with Agency Program for immediate access to multi-tenant tools and 20% margins 
+                        while building toward Enterprise/MSP tracks.
+                    </p>
+                </div>
+                <div class="rec-item">
+                    <h4>Long-Term Target</h4>
+                    <p style="font-size: 13px; margin-bottom: 10px;"><strong>Multi-Tier Partnership</strong></p>
+                    <p style="font-size: 12px;">
+                        Maintain Agency track for volume SMB business while building Elite MSP practice 
+                        for high-value managed security services.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <h3>Decision Matrix by Customer Type</h3>
+        
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Customer Profile</th>
+                    <th>Recommended Model</th>
+                    <th>Rationale</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Web agencies, small hosts</td>
+                    <td>Agency Program</td>
+                    <td>No commitment, multi-tenant dashboard, easy onboarding</td>
+                </tr>
+                <tr>
+                    <td>Mid-market (100-1000 users)</td>
+                    <td>Advanced MSP</td>
+                    <td>Services-first approach, SASE focus, good margins</td>
+                </tr>
+                <tr>
+                    <td>Enterprise (1000+ users)</td>
+                    <td>Elite MSP or Enterprise</td>
+                    <td>Highest margins, dedicated support, executive access</td>
+                </tr>
+                <tr>
+                    <td>Security-focused customers</td>
+                    <td>MSP/MSSP Track</td>
+                    <td>Security accreditation, SOC integration, threat focus</td>
+                </tr>
+                <tr>
+                    <td>One-off enterprise deals</td>
+                    <td>Enterprise Resell</td>
+                    <td>Direct margin on large deals, deal registration</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <h3>Immediate Action Items</h3>
+        <ol style="margin: 15px 0; padding-left: 25px;">
+            <li style="margin-bottom: 10px;"><strong>Apply for Agency Program</strong> - Low barrier to entry, immediate multi-tenant capabilities</li>
+            <li style="margin-bottom: 10px;"><strong>Evaluate MSP Accreditation</strong> - Review AMSP requirements for managed services track</li>
+            <li style="margin-bottom: 10px;"><strong>Engage Cloudflare Partner Team</strong> - Discuss Elite MSP path and joint GTM opportunities</li>
+            <li style="margin-bottom: 10px;"><strong>Assess Customer Base</strong> - Segment existing customers by size and security needs</li>
+            <li style="margin-bottom: 10px;"><strong>Develop Service Packages</strong> - Create managed SASE/Zero Trust offerings for MSP track</li>
+        </ol>
+        
+        <div class="info-box success">
+            <h4>Next Steps</h4>
+            <p>
+                <strong>Contact Cloudflare Partner Team:</strong><br>
+                Agency Program: <a href="mailto:agency@cloudflare.com">agency@cloudflare.com</a><br>
+                Enterprise/MSP: <a href="http://portal.cloudflarepartners.com">portal.cloudflarepartners.com</a>
+            </p>
+        </div>
+        
+        <div class="footer">
+            <p>CONFIDENTIAL - For Internal Use Only | Infinigate Cloudflare Partnership Guide | March 2026</p>
+            <p>This document is based on publicly available Cloudflare partner program information. 
+            Please verify current program details with your Cloudflare partner representative.</p>
+        </div>
+        
+        <div class="page-number">Page 8 of 8</div>
+    </div>
+</body>
+</html>
